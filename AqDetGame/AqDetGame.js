@@ -44,7 +44,7 @@ bckgrndCanvas.style.height = window.innerHeight;
 
 
 let puddleCheck = false; //prevent teleport bug false means able to use puddles
-var currentLevel = 0;
+var currentLevel = 4;
 var currentScreen = 0;
 
 
@@ -104,14 +104,11 @@ let spawnIndex = 0;
 
 
 
-alert("here");
-
-
-
 const SEAWEED_SIZE = 40;
 const PUDDLE_SIZE = 50;
 const ROCKET_SIZE = 70;
 const BUBBLE_SIZE = 80;
+const ENEMY_SIZE = 60;
 const PUSH_ROCK_SIZE = PUDDLE_SIZE;
 const interactableSize = 80;
 
@@ -839,14 +836,14 @@ function pcInteract()
         return;
     }
     else if (objType == pushBlock) {
-        alert("push block active");
+        // alert("push block active");
     }//PushBlock found
     else if (objType == bubble) {
-      alert("Bubble Found");
+    //   alert("Bubble Found");
       activateBubble();
     }//Bubble found
     else if (objType == signalFlare){
-      alert("Signal Flare Found");
+    //   alert("Signal Flare Found");
       window.dispatchEvent(flareSent);
     } //Signal Flare found
 }
@@ -1028,12 +1025,12 @@ function renderLevel(level){
      enemies = [[], [], [], []];
      waterCurrents = [[], [], [], []];
     if (level == 1){
-        barriers = createBarrier1(lvlCanvas);
-        interactableItems = createInteractables1(lvlCanvas);
-        jumpPuddles = createJumpPuddle1(lvlCanvas);
-        respawnAnchors = populateSaves1(lvlCanvas);
-        enemies = createEnemies1(lvlCanvas);
-        waterCurrents = createWaterCurrents(lvlCanvas);
+        barriers = createBarrier5(lvlCanvas);
+        interactableItems = createInteractables5(lvlCanvas);
+        jumpPuddles = createJumpPuddle5(lvlCanvas);
+        respawnAnchors = populateSaves5(lvlCanvas);
+        enemies = createEnemies5(lvlCanvas);
+        waterCurrents = createWaterCurrents5(lvlCanvas);
     }
     else if (level == 2){
         barriers = createBarrier2(lvlCanvas);

@@ -673,11 +673,11 @@ function createEnemies1(canvas) {
 
 
 
-function createWaterCurrents(canvas) {
+function createWaterCurrents1(canvas) {
     return [
         [ // Screen 0
             {
-                x: canvas.width * 0.55,
+                x: canvas.width - 400,
                 y: canvas.height * 0.65,
                 width: 160,
                 height: 90,
