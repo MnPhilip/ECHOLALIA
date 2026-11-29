@@ -285,6 +285,7 @@ function createEnemies2(canvas) {
 
         ]
     ]
+    return enemies;
 }
 
 function populateSaves2(canvas){
@@ -307,29 +308,58 @@ function populateSaves2(canvas){
     ]
     return lvl3Saves;
 }
+/*
+populateSaves(canvas) {
+const level2spawn = [
+    {
+         screen: 0,
+        x: canvas.width - SEAWEED_SIZE * 1.5,
+        y: canvas.height / 2,
+     },
+    {
+        screen: 1,
+         x: canvas.width - SEAWEED_SIZE * 1.5,
+         y: PUDDLE_SIZE * 2 + SEAWEED_SIZE * 2,
+     },
+    {
+         screen: 2,
+         x: canvas.width - SEAWEED_SIZE * 1.5,
+         y: SEAWEED_SIZE * 2,
+    },
+     {
+        screen: 3,
+         x: canvas.width - SEAWEED_SIZE * 1.5,
+         y: SEAWEED_SIZE * 2,
+    }
+ ];
+ return level2spawn;
+ }
 
-// populateSaves(canvas) {
-// const level2spawn = [
-//     {
-//         screen: 0,
-//         x: canvas.width - SEAWEED_SIZE * 1.5,
-//         y: canvas.height / 2,
-//     },
-//     {
-//         screen: 1,
-//         x: canvas.width - SEAWEED_SIZE * 1.5,
-//         y: PUDDLE_SIZE * 2 + SEAWEED_SIZE * 2,
-//     },
-//     {
-//         screen: 2,
-//         x: canvas.width - SEAWEED_SIZE * 1.5,
-//         y: SEAWEED_SIZE * 2,
-//     },
-//     {
-//         screen: 3,
-//         x: canvas.width - SEAWEED_SIZE * 1.5,
-//         y: SEAWEED_SIZE * 2,
-//     }
-// ];
-// return level2spawn;
-// }
+ */
+
+
+
+
+const level2spawn = [
+    {
+        screen: 0,
+        x: window.innerWidth - 100,
+        y: window.innerHeight / 2
+    },
+    {
+        screen: 1,
+        x: window.innerWidth - 100,
+        y: 180
+    },
+    {
+        screen: 2,
+        x: window.innerWidth - 100,
+        y: 80
+    },
+    {
+        screen: 3,
+        x: window.innerWidth - 100,
+        y: 80
+    }
+];
+

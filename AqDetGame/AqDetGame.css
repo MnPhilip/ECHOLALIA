@@ -646,3 +646,6 @@ canvas {
   .level-select * { transition: none !important; animation: none !important; }
 }
 
+[hidden] {
+    display: none !important;
+}
