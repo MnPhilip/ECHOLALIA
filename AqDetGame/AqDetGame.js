@@ -96,8 +96,8 @@ let gameStart = false;
 
 const spawnArr = [
     {
-         spawnPoints: level1spawn
-    }
+         spawnPoints: level1spawn, level3spawn
+    },
 ];
 
 let spawnIndex = 0;
@@ -944,7 +944,7 @@ function bubblePop() {
 
 
 const TOTAL_LEVELS = 5; //total lvels
-let highestUnlocked = 1; // start at level 1 for now
+let highestUnlocked = 5; // start at level 1 for now
 let levelSelectShown = false; //level select
 
 
@@ -969,6 +969,7 @@ function showLevelSelect() {
 
 
 function levelSelectDisplay() {
+
     const buttons = document.querySelectorAll(".level");//get all level elements
     buttons.forEach(button => {
         const level = Number(button.dataset.level);
