@@ -88,6 +88,7 @@ const barriers =  [
 
        
         // generic beach barriers (shells?)
+        /*
         {
             x: canvas.width / 2 + SEAWEED_SIZE * 3,
             y: canvas.height / 2,
@@ -102,6 +103,7 @@ const barriers =  [
             height: SEAWEED_SIZE,
             color: "LightCoral"
         },
+        
         {
             x: canvas.width / 4 + SEAWEED_SIZE * 4,
             y: canvas.height / 2 - SEAWEED_SIZE * 2,
@@ -109,6 +111,7 @@ const barriers =  [
             height: SEAWEED_SIZE,
             color: "LightCoral"
         },
+        */
        
         { // deep water
             /*
@@ -377,6 +380,7 @@ const barriers =  [
          },
 
 
+         /*
          // deep waters
          { // left deep water
             
@@ -405,6 +409,7 @@ const barriers =  [
             color: "DarkBlue"
             
          },
+         */
          // rock to explode
          { // upper rock
             x: canvas.width / 2.5 + SEAWEED_SIZE,
