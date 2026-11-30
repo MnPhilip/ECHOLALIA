@@ -1,7 +1,7 @@
 /* Layout for Level 5 items */
 function createBarrier5(canvas) {
     const barriers = [
-        [ //screen 0 
+        /*[ //screen 0 
             { //bottom barrier (deep water)
                 x: 0,
                 y: canvas.height - SEAWEED_SIZE,
@@ -383,26 +383,26 @@ function createBarrier5(canvas) {
                 color: "black"
             }
 
-        ],
+        ],*/
         [ //screen 2
             { // top barrier (seaweed)
                 x: 0,
                 y: 0,
                 width: canvas.width,
-                height: SEAWEED_SIZE,
+                height: SEAWEED_SIZE/2,
                 color: "SeaGreen"
             },
             { // bottom barrier (deep water)
                 x: 0,
                 y: canvas.height - SEAWEED_SIZE,
                 width: canvas.width,
-                height: SEAWEED_SIZE,
+                height: SEAWEED_SIZE/2,
                 color: "DarkBlue"
             },
             { // left barrier (seaweed)
                 x: 0,
-                y: canvas.height - 550,
-                width: SEAWEED_SIZE,
+                y: 0,
+                width: SEAWEED_SIZE/2,
                 height: canvas.height,
                 color: "SeaGreen"
             },
@@ -414,74 +414,116 @@ function createBarrier5(canvas) {
                 color: "SlateGrey"
             },
             { // rock block (left from spawn point)
-                x: canvas.width - 400,
-                y: canvas.height - 680,
-                width: SEAWEED_SIZE * 2,
-                height: 300,
+                x: 0,
+                y: canvas.height,
+                width: canvas.width,
+                height: SEAWEED_SIZE,
                 color: "SlateGrey"
             },
-            { // seaweed block (top of puddle B)
-                x: canvas.width - 340,
-                y: canvas.height - 230,
-                width: 300,
-                height: SEAWEED_SIZE,
-                color: "SeaGreen"
+            { //IN-LEVEL ELEMENTS
+                x: canvas.width * 0.9,
+                y: canvas.height * 0.1,
+                width: canvas.width * 0.01,
+                height: canvas.height * 0.6,
+                color: "SlateGrey"
+            },
+            { 
+                x: canvas.width * 0.8,
+                y: canvas.height * 0.29,
+                width: canvas.width * 0.01,
+                height: canvas.height * 0.6,
+                color: "slategrey"
             },
             { // seaweed block (top of puddle B)
-                x: canvas.width - 340,
-                y: canvas.height - 230,
-                width: SEAWEED_SIZE,
-                height: 100,
-                color: "SeaGreen"
+                x: canvas.height * 0.2,
+                y: canvas.height * 0.85,
+                width: canvas.width * 0.8,
+                height: SEAWEED_SIZE,
+                color: "slateGrey"
             },
             { // rock block (top main block to exit)
-                x: canvas.width - 1150,
-                y: canvas.height - 680,
+                x: canvas.width * 0.1,
+                y: canvas.height * 0.1,
                 width: SEAWEED_SIZE,
-                height: 400,
-                color: "SlateGrey"
+                height: canvas.height * 0.79,
+                color: "slateGrey"
             },
             { // rock block (destoryable block to exit) 
-                x: canvas.width - 1150,
-                y: canvas.height - 275,
-                width: SEAWEED_SIZE,
-                height: 50,
-                color: "SlateGrey"
+                x: canvas.width * 0.1,
+                y: canvas.height * 0.1,
+                width: canvas.width * 0.8,
+                height: SEAWEED_SIZE/2,
+                color: "slateGrey"
             },
             { // rock block (bottom main block to exit) 
-                x: canvas.width - 1150,
-                y: canvas.height - 220,
-                width: SEAWEED_SIZE,
-                height: 180,
-                color: "SlateGrey"
+                x: canvas.width * 0.73,
+                y: canvas.height * 0.29,
+                width: canvas.width * 0.075,
+                height: SEAWEED_SIZE/2,
+                color: "slateGrey"
+            },
+            {
+                x: canvas.width * 0.73,
+                y: canvas.height * 0.21,
+                width: SEAWEED_SIZE/2,
+                height: canvas.height * 0.1,
+                color: "slategrey"
             },
             { // seaweed block (to the right of rocket A)
-                x: canvas.width - 850,
-                y: canvas.height - 220,
-                width: SEAWEED_SIZE,
-                height: 180,
-                color: "SeaGreen"
+                x: canvas.width * 0.22,
+                y: canvas.height * 0.21,
+                width: canvas.width * 0.52,
+                height: SEAWEED_SIZE/2,
+                color: "slategrey"
             },
             { // deep water block (middle of main area)
-                x: canvas.width - 1110,
-                y: canvas.height - 420,
-                width: 710,
-                height: 100,
-                color: "DarkBlue"
+                x: canvas.width * 0.22,
+                y: canvas.height * 0.21,
+                width: SEAWEED_SIZE/2,
+                height: canvas.height * 0.5,
+                color: "slategrey"
             },
             { // rock block(bottom of rocket A)
-                x: canvas.width - 1110,
-                y: canvas.height - 550,
-                width: 300,
-                height: SEAWEED_SIZE,
-                color: "SlateGrey"
+                x: canvas.width * 0.22,
+                y: canvas.height * 0.70,
+                width: canvas.width * 0.5,
+                height: SEAWEED_SIZE/2,
+                color: "slategrey"
             },
             { // rock block (right of rocket A)
-                x: canvas.width - 810,
-                y: canvas.height - 680,
-                width: SEAWEED_SIZE,
-                height: 170,
-                color: "SlateGrey"
+                x: canvas.width * 0.71,
+                y: canvas.height * 0.4,
+                width: SEAWEED_SIZE/2,
+                height: canvas.height * 0.31,
+                color: "slategrey"
+            },
+            { // rock block (right of rocket A)
+                x: canvas.width * 0.3,
+                y: canvas.height * 0.38,
+                width: canvas.width * 0.42,
+                height: SEAWEED_SIZE/2,
+                color: "slategrey"
+            },
+            { // rock block (right of rocket A)
+                x: canvas.width * 0.3,
+                y: canvas.height * 0.4,
+                width: SEAWEED_SIZE/2,
+                height: canvas.height * 0.2,
+                color: "slategrey"
+            },
+            { // rock block (right of rocket A)
+                x: canvas.width * 0.3,
+                y: canvas.height * 0.6,
+                width: canvas.width * 0.3,
+                height: SEAWEED_SIZE/2,
+                color: "slategrey"
+            },
+            { // Destroyied by first CPU flare
+                x: canvas.width * 0.6,
+                y: canvas.height * 0.4,
+                width: SEAWEED_SIZE/2,
+                height: canvas.height * 0.2,
+                color: "red"
             },
         ]
     ];
@@ -491,7 +533,7 @@ function createBarrier5(canvas) {
 function createJumpPuddle5(canvas) {
     // Enter here
     const jumpPuddles = [
-        [ //Screen 0
+        /*[ //Screen 0
             {
                 x: canvas.width * 0.3,
                 y: canvas.height * 0.05,
@@ -674,8 +716,45 @@ function createJumpPuddle5(canvas) {
                 id: "O1", //Orange 1
                 partnerId: "Y4" //Yellow 4
             }
-        ],// Screen 1
-        [] // Screen 2
+        ],// Screen 1*/
+        [
+            {
+                x: canvas.width * 0.6,
+                y: canvas.height * 0.23,
+                width: PUDDLE_SIZE,
+                height: PUDDLE_SIZE,
+                color: "Cyan",
+                id: "A1", 
+                partnerId: "A2"
+            },
+            {
+                x: canvas.width * 0.53,
+                y: canvas.height * 0.63,
+                width: PUDDLE_SIZE,
+                height: PUDDLE_SIZE,
+                color: "Cyan",
+                id: "A2", 
+                partnerId: "A1"
+            },
+            {
+                x: canvas.width * 0.35,
+                y: canvas.height * 0.63,
+                width: PUDDLE_SIZE,
+                height: PUDDLE_SIZE,
+                color: "Purple",
+                id: "B2", 
+                partnerId: "B1"
+            },
+            {
+                x: canvas.width * 0.67,
+                y: canvas.height * 0.45,
+                width: PUDDLE_SIZE,
+                height: PUDDLE_SIZE,
+                color: "Purple",
+                id: "B1", 
+                partnerId: "B2"
+            },
+        ] // Screen 2
 
     ];
     return jumpPuddles;
@@ -683,7 +762,7 @@ function createJumpPuddle5(canvas) {
 
 function createWaterCurrents5(canvas) {
     const waterCurrents = [
-        [ //screen 0
+        /*[ //screen 0
             {//current 1 - top
                 x: canvas.width * 0.5,
                 y: canvas.height * 0.23,
@@ -718,7 +797,7 @@ function createWaterCurrents5(canvas) {
             }
         ],
         [ //Screen 1
-        ],
+        ],*/
         [] //none
     ];
     return waterCurrents;
@@ -726,7 +805,7 @@ function createWaterCurrents5(canvas) {
 
 function createInteractables5(canvas) {
     const interactableItems = [
-        [ //screen 0
+       /* [ //screen 0
             { //Progression Flare
                 x: canvas.width * 0.45,
                 y: 75,
@@ -765,20 +844,38 @@ function createInteractables5(canvas) {
                 type: signalFlare,
                 activated: false
             }
-        ],
+        ],*/
         [//screen 2
-            { // rocket A
-                x: canvas.width - 1000,
-                y: canvas.height - 125,
+            { // Push block 1
+                x: canvas.width * 0.85,
+                y: canvas.height * 0.6,
+                width: rectSize,
+                height: rectSize,
+                color: "black",
+                type: pushBlock,
+                activated: false
+            },
+            { // Push Block 2
+                x: canvas.width * 0.13,
+                y: canvas.height * 0.17,
+                width: rectSize,
+                height: rectSize,
+                color: "black",
+                type: pushBlock,
+                activated: false
+            },
+            { // rocket A - Clears path to game end for CPU
+                x: canvas.width * 0.5,
+                y: canvas.height * 0.45,
                 width: rectSize,
                 height: rectSize,
                 color: "red",
                 type: signalFlare,
                 activated: false
             },
-            { // rocket B
-                x: canvas.width - 950,
-                y: canvas.height - 615,
+            { // rocket B - Clears progression mid-level
+                x: canvas.width * 0.44,
+                y: canvas.height * 0.63,
                 width: rectSize,
                 height: rectSize,
                 color: "red",
@@ -792,7 +889,7 @@ function createInteractables5(canvas) {
 
 function createEnemies5(canvas) {
     const enemies = [
-        [ //screen 0
+       /* [ //screen 0
             { //Enemy numubers based on how the player first interacts with them
                 // (ex first enemy in level the player reaches is #1)
                 //enemy 1
@@ -999,78 +1096,50 @@ function createEnemies5(canvas) {
                 color: "purple"
             }
         ],
-        [],
+        [],*/
         [ //screen 2
-            { // enemy 1 (next to rocket A)
-                x: canvas.width - 600,
-                y: canvas.height - 300,
-                width: 50,
-                height: 50,
+            { 
+                x: canvas.width * 0.4,
+                y: canvas.height * 0.62,
+                width: ENEMY_SIZE+40,
+                height: ENEMY_SIZE+40,
                 color: "purple"
             },
-            { //enemy 2 (middle of main area)
-                x: canvas.width - 200,
-                y: canvas.height - 100,
-                width: 50,
-                height: 50,
+            { 
+                x: canvas.width * 0.56,
+                y: canvas.height * 0.62,
+                width: ENEMY_SIZE+40,
+                height: ENEMY_SIZE+40,
                 color: "purple"
             },
-            { // enemy 3 (bottom left of main area)
-                x: canvas.width - 750,
-                y: canvas.height - 200,
-                width: 50,
-                height: 50,
+            { 
+                x: canvas.width * 0.2,
+                y: canvas.height * 0.7,
+                width: ENEMY_SIZE+40,
+                height: ENEMY_SIZE+40,
                 color: "purple"
             },
-            { // enemy 4 (furthest left of enemy row)
-                x: canvas.width - 750,
-                y: canvas.height - 550,
-                width: 50,
-                height: 50,
+            { 
+                x: canvas.width * 0.4,
+                y: canvas.height * 0.77,
+                width: ENEMY_SIZE+40,
+                height: ENEMY_SIZE+40,
                 color: "purple"
             },
-            { // enemy 5 (second furthest left of enemy row)
-                x: canvas.width - 680,
-                y: canvas.height - 550,
-                width: 50,
-                height: 50,
+            { 
+                x: canvas.width * 0.55,
+                y: canvas.height * 0.7,
+                width: ENEMY_SIZE+40,
+                height: ENEMY_SIZE+40,
                 color: "purple"
             },
-            { // enemy 6 (middle of enemy row, meant to be killed by rocket A)
-                x: canvas.width - 610,
-                y: canvas.height - 550,
-                width: 50,
-                height: 50,
+            { 
+                x: canvas.width * 0.67,
+                y: canvas.height * 0.7,
+                width: ENEMY_SIZE+40,
+                height: ENEMY_SIZE+40,
                 color: "purple"
             },
-            { // enemy 7 (second right of enemy row)
-                x: canvas.width - 540,
-                y: canvas.height - 550,
-                width: 50,
-                height: 50,
-                color: "purple"
-            },
-            { // enemy 7 (furthest right of enemy row)
-                x: canvas.width - 470,
-                y: canvas.height - 550,
-                width: 50,
-                height: 50,
-                color: "purple"
-            },
-            { // enemy 8 (in exit area)
-                x: canvas.width - 1300,
-                y: canvas.height - 450,
-                width: 50,
-                height: 50,
-                color: "purple"
-            },
-            {
-                x: canvas.width - 1350,
-                y: canvas.height - 275,
-                width: 50,
-                height: 50,
-                color: "purple"
-            }
         ]
     ];
     return enemies;
@@ -1078,7 +1147,7 @@ function createEnemies5(canvas) {
 
 function populateSaves5(canvas){
     const lvlSaves = [
-        {
+        /*{
             screen: 0,
             x: canvas.innerWidth * 0.9,
             y: canvas.innerHeight * 0.2
@@ -1087,11 +1156,11 @@ function populateSaves5(canvas){
             screen: 1,
             x: canvas.innerWidth * 0.9,
             y: canvas.innerHeight * 0.9
-        },
+        },*/
         {
             screen: 2,
-            x: canvas.innerWidth - 175,
-            y: canvas.innerHeight - 600
+            x: canvas.innerWidth * 0.85,
+            y: canvas.innerHeight * 0.75
         },
     ]
     return lvlSaves;
