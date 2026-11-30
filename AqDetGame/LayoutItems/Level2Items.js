@@ -289,7 +289,7 @@ function createEnemies2(canvas) {
 }
 
 function populateSaves2(canvas){
-    const lvl3Saves = [
+    const lvl2Saves = [
         {
             screen: 0,
             x: window.GAME_WIDTH - 175,
@@ -306,7 +306,7 @@ function populateSaves2(canvas){
             y: window.GAME_HEIGHT - 600,
         },
     ]
-    return lvl3Saves;
+    return lvl2Saves;
 }
 /*
 populateSaves(canvas) {

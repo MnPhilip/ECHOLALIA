@@ -491,78 +491,78 @@ function createEnemies3(canvas) {
             { //Enemy numubers based on how the player first interacts with them
                 // (ex first enemy in level the player reaches is #1)
                 //enemy 1
-                x: window.GAME_WIDTH - 220,
-                y: window.GAME_HEIGHT - 225,
+                x: canvas.width - 220,
+                y: canvas.height - 225,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 2
-                x: window.GAME_WIDTH - 100,
-                y: window.GAME_HEIGHT - 300,
+                x: canvas.width - 100,
+                y: canvas.height - 300,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 3
-                x: window.GAME_WIDTH - 100,
-                y: window.GAME_HEIGHT - 350,
+                x: canvas.width - 100,
+                y: canvas.height - 350,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 4
-                x: window.GAME_WIDTH - 100,
-                y: window.GAME_HEIGHT - 400,
+                x: canvas.width - 100,
+                y: canvas.height - 400,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 5
-                x: window.GAME_WIDTH - 220,
-                y: window.GAME_HEIGHT - 500,
+                x: canvas.width - 220,
+                y: canvas.height - 500,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 6
-                x: window.GAME_WIDTH - 220,
-                y: window.GAME_HEIGHT - 550,
+                x: canvas.width - 220,
+                y: canvas.height - 550,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 7
-                x: window.GAME_WIDTH - 400,
-                y: window.GAME_HEIGHT - 100,
+                x: canvas.width - 400,
+                y: canvas.height - 100,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 8
-                x: window.GAME_WIDTH - 720,
-                y: window.GAME_HEIGHT - 250,
+                x: canvas.width - 720,
+                y: canvas.height - 250,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 9
-                x: window.GAME_WIDTH - 620,
-                y: window.GAME_HEIGHT - 450,
+                x: canvas.width - 620,
+                y: canvas.height - 450,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 10
-                x: window.GAME_WIDTH - 650,
-                y: window.GAME_HEIGHT - 675,
+                x: canvas.width - 650,
+                y: canvas.height - 675,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 11
-                x: window.GAME_WIDTH - 1150,
-                y: window.GAME_HEIGHT - 425,
+                x: canvas.width - 1150,
+                y: canvas.height - 425,
                 width: 50,
                 height: 50,
                 color: "purple"
@@ -570,50 +570,50 @@ function createEnemies3(canvas) {
         ],
         [
             { //enemy 1
-                x: window.GAME_WIDTH - 1200,
-                y:window.GAME_HEIGHT - 605,
+                x: canvas.width - 1200,
+                y: canvas.height - 605,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 2
-                x: window.GAME_WIDTH - 1125,
-                y:window.GAME_HEIGHT - 605,
+                x: canvas.width - 1125,
+                y: canvas.height - 605,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 3
-                x: window.GAME_WIDTH - 1050,
-                y:window.GAME_HEIGHT - 605,
+                x: canvas.width - 1050,
+                y: canvas.height - 605,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 4
-                x: window.GAME_WIDTH - 975,
-                y:window.GAME_HEIGHT - 605,
+                x: canvas.width - 975,
+                y: canvas.height - 605,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 5
-                x: window.GAME_WIDTH - 900,
-                y:window.GAME_HEIGHT - 605,
+                x: canvas.width - 900,
+                y: canvas.height - 605,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 6
-                x: window.GAME_WIDTH - 400,
-                y:window.GAME_HEIGHT - 100,
+                x: canvas.width - 400,
+                y: canvas.height - 100,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 7
-                x: window.GAME_WIDTH - 400,
-                y:window.GAME_HEIGHT - 150,
+                x: canvas.width - 400,
+                y: canvas.height - 150,
                 width: 50,
                 height: 50,
                 color: "purple"
@@ -720,18 +720,18 @@ function populateSaves3(canvas){
     const lvl3Saves = [
         {
             screen: 0,
-            x: window.GAME_WIDTH - 175,
-            y: window.GAME_HEIGHT - 125,
+            x: canvas.width - 175,
+            y: canvas.height - 125,
         },
         {
             screen: 1,
-            x: window.GAME_WIDTH - 175,
-            y: window.GAME_HEIGHT - 450,
+            x: canvas.width - 175,
+            y: canvas.height - 450,
         },
         {
             screen: 2,
-            x: window.GAME_WIDTH - 175,
-            y: window.GAME_HEIGHT - 600,
+            x: canvas.width - 175,
+            y: canvas.height - 600,
         },
     ]
     return lvl3Saves;
@@ -740,17 +740,17 @@ function populateSaves3(canvas){
 const level3spawn = [
     {
         screen: 0,
-        x: window.GAME_WIDTH - 175,
-        y: window.GAME_HEIGHT - 125,
+        x: window.innerWidth - 175,
+        y: window.innerHeight - 133,
     },
     {
         screen: 1,
-        x: window.GAME_WIDTH - 175,
-        y: window.GAME_HEIGHT - 450,
+        x: window.innerWidth - 175,
+        y: window.innerHeight - 460,
     },
     {
         screen: 2,
-        x: window.GAME_WIDTH - 175,
-        y: window.GAME_HEIGHT - 600,
+        x: window.innerWidth - 165,
+        y: window.innerHeight - 605,
     }
 ];

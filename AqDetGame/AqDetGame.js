@@ -1035,6 +1035,7 @@ function showLevelSelect() {
 
 
 function levelSelectDisplay() {
+
     const buttons = document.querySelectorAll(".level");//get all level elements
     buttons.forEach(button => {
         const level = Number(button.dataset.level);
