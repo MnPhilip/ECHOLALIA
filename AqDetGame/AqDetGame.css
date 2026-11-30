@@ -2,15 +2,24 @@
 
 
 html {
+    height: 100%;
     background-color: blue;
     overflow: hidden;
     /* cursor:none; */
     /* background-image: url("test.jpg"); */
 }
-   
+
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
 canvas {
-    font-size: 200%;
-    position:absolute;
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 
@@ -97,10 +106,34 @@ canvas {
 
 
 .game-screen {
-  position: relative;
-  min-height: 100vh;
+  --game-viewport-height: 100vh;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, var(--game-width), calc(var(--game-viewport-height) * var(--game-aspect-ratio)));
+  aspect-ratio: var(--game-aspect-ratio);
+  transform: translate(-50%, -50%);
   overflow: hidden;
   background: #0c2d57;
+}
+
+@supports (height: 100dvh) {
+  .game-screen {
+    --game-viewport-height: 100dvh;
+  }
+}
+
+#BackgroundDisplay {
+  z-index: 0;
+}
+
+#LevelDisplay {
+  z-index: 1;
+}
+
+#PlrDisplay {
+  z-index: 2;
 }
 
 .level-transition {
@@ -114,10 +147,16 @@ canvas {
 }
 
 .game-screen__title {
-  margin: 0;
-  padding: 16px 24px;
-  color: #ffffff;
-  font: 700 24px "Comfortaa", system-ui, sans-serif;
+  position: absolute;
+  z-index: 3;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 
@@ -646,3 +685,6 @@ canvas {
   .level-select * { transition: none !important; animation: none !important; }
 }
 
+[hidden] {
+    display: none !important;
+}
