@@ -20,24 +20,20 @@ window.main = () => {
 
 const canvas = document.getElementById('PlrDisplay');
 const playerPH = canvas.getContext("2d");
-canvas.style.width = window.innerWidth;
-canvas.style.height = window.innerHeight;
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+canvas.width = window.GAME_WIDTH;
+canvas.height = window.GAME_HEIGHT;
 
 
 const lvlCanvas = document.getElementById('LevelDisplay');
 const lvlLayout = lvlCanvas.getContext("2d"); //CANVAS LAYER FOR LEVEL LAYOUT, MOVEMENT/INTERACTABLES
-lvlCanvas.style.width = window.innerWidth;
-lvlCanvas.style.height = window.innerHeight;
-lvlCanvas.width = window.innerWidth;
-lvlCanvas.height = window.innerHeight;
+lvlCanvas.width = window.GAME_WIDTH;
+lvlCanvas.height = window.GAME_HEIGHT;
 
 
 const bckgrndCanvas = document.getElementById('BackgroundDisplay');
 const background = bckgrndCanvas.getContext("2d");
-bckgrndCanvas.style.width = window.innerWidth;
-bckgrndCanvas.style.height = window.innerHeight;
+bckgrndCanvas.width = window.GAME_WIDTH;
+bckgrndCanvas.height = window.GAME_HEIGHT;
 // bckgrndCanvas.width = 1308;
 // bckgrndCanvas.height = 649;
 
@@ -100,14 +96,11 @@ let spawnIndex = 0;
 
 
 
-alert("here");
-
-
-
 const SEAWEED_SIZE = 40;
 const PUDDLE_SIZE = 50;
 const ROCKET_SIZE = 70;
 const BUBBLE_SIZE = 80;
+const ENEMY_SIZE = 60;
 const PUSH_ROCK_SIZE = PUDDLE_SIZE;
 const interactableSize = 80;
 
@@ -902,7 +895,7 @@ function pcInteract()
         return;
     }
     else if (objType == pushBlock) {
-        alert("push block active");
+        // alert("push block active");
     }//PushBlock found
     else if (objType == bubble) {
     activateBubble();
@@ -919,7 +912,7 @@ function pcInteract()
     drawWaterCurrents();
 }
     else if (objType == signalFlare){
-      alert("Signal Flare Found");
+    //   alert("Signal Flare Found");
       window.dispatchEvent(flareSent);
     } //Signal Flare found
 }
@@ -1107,7 +1100,7 @@ function renderLevel(level){
         jumpPuddles = createJumpPuddle1(lvlCanvas);
         respawnAnchors = populateSaves1(lvlCanvas);
         enemies = createEnemies1(lvlCanvas);
-        waterCurrents = createWaterCurrents(lvlCanvas);
+        waterCurrents = createWaterCurrents1(lvlCanvas);
     }
     else if (level == 2){
         barriers = createBarrier2(lvlCanvas);
@@ -1135,7 +1128,9 @@ function renderLevel(level){
         barriers = createBarrier5(lvlCanvas);
         interactableItems = createInteractables5(lvlCanvas);
         jumpPuddles = createJumpPuddle5(lvlCanvas);
-        respawnAnchors = populateSaves5(lvlCanvas);
+        respawnAnchors = populateSaves1(lvlCanvas);
+        enemies = createEnemies1(lvlCanvas);
+        waterCurrents = createWaterCurrents1(lvlCanvas);
     }
     else {alert("ERROR: LEVEL NOT FOUND")}
     //reRender();
