@@ -20,30 +20,26 @@ window.main = () => {
 
 const canvas = document.getElementById('PlrDisplay');
 const playerPH = canvas.getContext("2d");
-canvas.style.width = window.innerWidth;
-canvas.style.height = window.innerHeight;
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+canvas.width = window.GAME_WIDTH;
+canvas.height = window.GAME_HEIGHT;
 
 
 const lvlCanvas = document.getElementById('LevelDisplay');
 const lvlLayout = lvlCanvas.getContext("2d"); //CANVAS LAYER FOR LEVEL LAYOUT, MOVEMENT/INTERACTABLES
-lvlCanvas.style.width = window.innerWidth;
-lvlCanvas.style.height = window.innerHeight;
-lvlCanvas.width = window.innerWidth;
-lvlCanvas.height = window.innerHeight;
+lvlCanvas.width = window.GAME_WIDTH;
+lvlCanvas.height = window.GAME_HEIGHT;
 
 
 const bckgrndCanvas = document.getElementById('BackgroundDisplay');
 const background = bckgrndCanvas.getContext("2d");
-bckgrndCanvas.style.width = window.innerWidth;
-bckgrndCanvas.style.height = window.innerHeight;
+bckgrndCanvas.width = window.GAME_WIDTH;
+bckgrndCanvas.height = window.GAME_HEIGHT;
 // bckgrndCanvas.width = 1308;
 // bckgrndCanvas.height = 649;
 
 
 
-let puddleCheck = false; //prevent teleport bug false means able to use puddles
+let puddleLocked = false; //prevent teleport bug false means able to use puddles
 var currentLevel = 0;
 var currentScreen = 0;
 
@@ -94,17 +90,9 @@ counter = 0;
 let gameStart = false;
 
 
-const spawnArr = [
-    {
-         spawnPoints: level1spawn
-    }
-];
+
 
 let spawnIndex = 0;
-
-
-
-alert("here");
 
 
 
@@ -112,10 +100,24 @@ const SEAWEED_SIZE = 40;
 const PUDDLE_SIZE = 50;
 const ROCKET_SIZE = 70;
 const BUBBLE_SIZE = 80;
+const ENEMY_SIZE = 60;
 const PUSH_ROCK_SIZE = PUDDLE_SIZE;
 const interactableSize = 80;
 
-
+const spawnArr = [
+    {
+         spawnPoints: level1spawn
+    },
+    {
+        spawnPoints: level2spawn
+    },
+    {
+        spawnPoints: level3spawn
+    },
+    {
+        spawnPoints: level4spawn
+    }
+];
 
 
 var barriers //= createBarrier(lvlCanvas);
@@ -149,8 +151,6 @@ UrchinImage.onload = function() {
 };
 
 
-
-
 function start(){
     // canvas.style.width = '1308px';
     // canvas.style.height = '649px';
@@ -171,6 +171,16 @@ function start(){
 
 
 
+function isBubbleActive() {
+    if (!interactActive || currObj === -1) {
+        return false;
+    }
+
+    const item = interactableItems[currentScreen][currObj];
+
+    return item.type === bubble && item.activated === true;
+}
+
 
 
 function drawBarriers() {
@@ -178,8 +188,15 @@ function drawBarriers() {
         lvlLayout.fillStyle = b.color;
         lvlLayout.fillRect(b.x,b.y,b.width,b.height);
     }
-    drawObjectBarriers();
+    // Commented out for now, as it was only used for debugging purposes
+    //drawObjectBarriers();
+
 }
+    
+
+
+
+
 
 
 function drawObjectBarriers() {
@@ -196,6 +213,32 @@ function drawObjectBarriers() {
 
 
 function collidesWithBarrier(x, y, width, height) {
+
+    //If bubble is active, allow player to go throgh barriers
+    if (isBubbleActive()) {
+        return false;
+    }
+
+    for (const b of barriers[currentScreen]) {
+        if (
+            x < b.x + b.width &&
+            x + rectSize > b.x &&
+            y < b.y + b.height &&
+            y + rectSize > b.y
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+
+
+
+
+/*
+function collidesWithBarrier(x, y, width, height) {
     for (const b of barriers[currentScreen]) {
         if (x < b.x + b.width &&
             x + rectSize > b.x &&
@@ -206,7 +249,7 @@ function collidesWithBarrier(x, y, width, height) {
     }
     return false;
 }
-
+*/
 
 function collidesWithObject(x, y, width, height) {
     if (interactActive) {
@@ -244,59 +287,91 @@ function collidesWithJumpPuddle(x, y, puddle) {
 
 
 
+
 function checkJumpPuddle() {
     const puddles = jumpPuddles[currentScreen];
-    
-    // Check if the player is standing on a puddle
+
+    // Find which puddle the player touches
     let puddleIndex = -1;
+
     for (let i = 0; i < puddles.length; i++) {
         if (collidesWithJumpPuddle(rectX, rectY, puddles[i])) {
             puddleIndex = i;
             break;
         }
     }
+
+    // Player is not touching a puddle
     if (puddleIndex === -1) {
         puddleLocked = false;
         return;
     }
 
-    // Prevent repeated teleportaton
+    // Prevent infinite teleportation
     if (puddleLocked) {
         return;
     }
 
-  
-    let destinationIndex;
-    if(puddleIndex == 0){
-        destinationIndex = 1;
-    }else{
-        destinationIndex = 0;
-    }
-    const destination = puddles[destinationIndex];
+    const currentPuddle = puddles[puddleIndex];
+    const destination = puddles.find(puddle =>
+        puddle.id === currentPuddle.partnerId
+    );
 
-    const newX = destination.x +  (destination.width - rectSize) / 2;
-
-    const newY = destination.y + (destination.height - rectSize) / 2;
-
-    // Prevent teleporting inside a wall
-    if (collidesWithBarrier(newX, newY) || collidesWithObject(newX, newY) || collidesWithEnemy(newX, newY)) {
+    if (!destination) {
         return;
     }
-    // Teleport player to new coors
+
+    const newX = destination.x +
+        (destination.width - rectSize) / 2;
+
+    const newY = destination.y +
+        (destination.height - rectSize) / 2;
+
+    
+    if (
+        collidesWithBarrier(newX, newY) ||
+        collidesWithObject(newX, newY) ||
+        collidesWithEnemy(newX, newY)
+    ) {
+        return;
+    }
+
+    // Teleport player
     rectX = newX;
     rectY = newY;
 
-    // Lock until player moves off the destination puddle so they dont tp infinitely
+    // Prevent repeated teleportation
     puddleLocked = true;
 
     drawActors();
 }
 
 
+// function drawInteractables() {
+//     for (const d of interactableItems[currentScreen]) {
+//         lvlLayout.fillStyle = d.color;
+//         lvlLayout.fillRect(d.x,d.y,d.width,d.height);
+//     }
+// }
+
+// Draws interactables on the level canvas, including special handling for bubbles.
+// Included Rocket and Signal Flare drawing functions. Also draws the flare pad if applicable.
+
 function drawInteractables() {
     for (const d of interactableItems[currentScreen]) {
+        if (d.type == bubble) {
+            drawBubbleOnLevel(d);
+            continue;
+        }
+        if (d.type == signalFlare && typeof drawSignalFlare === "function") {
+            drawSignalFlare(d);
+            continue;
+        }
         lvlLayout.fillStyle = d.color;
-        lvlLayout.fillRect(d.x,d.y,d.width,d.height);
+        lvlLayout.fillRect(d.x, d.y, d.width, d.height);
+    }
+    if (typeof drawFlarePad === "function") {
+        drawFlarePad();
     }
 }
 
@@ -309,7 +384,7 @@ function drawWaterCurrents() {
 
     lvlLayout.save();
 
-    lvlLayout.fillStyle = "rgba(148, 210, 231, 0.5)";
+    lvlLayout.fillStyle = "rgba(0, 150, 256, 0.8)";
     lvlLayout.strokeStyle = "lightblue";
     lvlLayout.lineWidth = 3;
 
@@ -359,16 +434,24 @@ function drawEnemy() {
         }
     }
 }
+// function drawActors() {
+//     playerPH.clearRect(0, 0, canvas.width, canvas.height);
 
+//     drawEnemy();
+
+//     playerPH.fillStyle = "green";
+//     playerPH.fillRect(rectX, rectY, rectSize, rectSize);
+// }
+
+// Replacing function above with Sammy sprite drawing
 function drawActors() {
     playerPH.clearRect(0, 0, canvas.width, canvas.height);
 
     drawEnemy();
-
-    playerPH.fillStyle = "green";
-    playerPH.fillRect(rectX, rectY, rectSize, rectSize);
+    drawPlayer();  
+    drawActiveBubble();
 }
-
+// Replacing function above with Sammy sprite drawing End
 
 
 
@@ -665,7 +748,7 @@ function reRender(movePosX, movePosY) {
         drawBarriers();
         drawInteractables();
         drawJumpPuddles();
-
+        drawWaterCurrents();
 
         //playerPH.fillStyle = "green";
         //playerPH.fillRect(rectX, rectY, rectSize, rectSize);
@@ -731,6 +814,7 @@ lvlLayout.clearRect(0, 0, lvlCanvas.width, lvlCanvas.height);
 drawBarriers();
 drawInteractables();
 drawJumpPuddles();
+drawWaterCurrents();
     //NOTE: Required changing interactableLoc, AND uses "currObj which may not work anymore"
 
 
@@ -764,6 +848,10 @@ function moveCharacterWASD(moveKeys) {
     if (moveKeys.has('d')){
         moveDistanceX += STANDARD_MOVEMENT;
     }
+
+    // Update Sammy's pose based on movement
+    updateSammyPose(moveKeys, moveDistanceX, moveDistanceY);
+
     //alert(moveDistanceX + " " + moveDistanceY);
     reRender(moveDistanceX, moveDistanceY);
 }
@@ -800,13 +888,22 @@ window.addEventListener("keydown", (e) => {
         moveCharacterWASD(pressedKeys);
     }
 });
-window.addEventListener('keyup', (event) => {
-    // Remove the key from the Set when released
-    // alert("keyup");
-    // pressedKeys.delete(event.key.toLowerCase());
-    pressedKeys.clear();
-});
+// window.addEventListener('keyup', (event) => {
+//     // Remove the key from the Set when released
+//     // alert("keyup");
+//     // pressedKeys.delete(event.key.toLowerCase());
+//     pressedKeys.clear();
+// });
 
+// Replacing function above to test Sammy sprite idle pose on key release
+window.addEventListener('keyup', () => {
+    pressedKeys.clear();
+    if (gameStart) {
+        setSammyIdle();
+        drawActors();
+    }
+});
+// End of test function
 
 ////INTERACTABLES IMPLEMENTATION
 
@@ -839,14 +936,24 @@ function pcInteract()
         return;
     }
     else if (objType == pushBlock) {
-        alert("push block active");
+        // alert("push block active");
     }//PushBlock found
     else if (objType == bubble) {
-      alert("Bubble Found");
-      activateBubble();
-    }//Bubble found
+    activateBubble();
+
+    lvlLayout.clearRect(
+        0, 0,
+        lvlCanvas.width,
+        lvlCanvas.height
+    );
+
+    drawBarriers();
+    drawInteractables();
+    drawJumpPuddles();
+    drawWaterCurrents();
+}
     else if (objType == signalFlare){
-      alert("Signal Flare Found");
+    //   alert("Signal Flare Found");
       window.dispatchEvent(flareSent);
     } //Signal Flare found
 }
@@ -944,7 +1051,7 @@ function bubblePop() {
 
 
 const TOTAL_LEVELS = 5; //total lvels
-let highestUnlocked = 1; // start at level 1 for now
+let highestUnlocked = 4; // start at level 1 for now
 let levelSelectShown = false; //level select
 
 
@@ -969,11 +1076,12 @@ function showLevelSelect() {
 
 
 function levelSelectDisplay() {
+
     const buttons = document.querySelectorAll(".level");//get all level elements
     buttons.forEach(button => {
         const level = Number(button.dataset.level);
         const lock = button.querySelector(".level__lock");
-        if (level == 1) {
+        if (level <= highestUnlocked) {//if it is level 1 make it seem that it is unlocked
             button.disabled = false;//make button clickable
             button.classList.remove("is-locked");//remove the faded level cover
             if (lock) {
@@ -1019,7 +1127,9 @@ function loadLevel(level) {
     document.getElementById("currentLevelTitle").textContent = `Level ${level}`;
     levelMenu.hidden = true;
     gameScreen.hidden = false;
+    setupMenu.hidden = true;
     gameStart = true;
+    if (typeof resetFlarePad === "function") resetFlarePad();
     spawn();
     startWaterCurrentLoop();
 }
@@ -1033,7 +1143,7 @@ function renderLevel(level){
         jumpPuddles = createJumpPuddle1(lvlCanvas);
         respawnAnchors = populateSaves1(lvlCanvas);
         enemies = createEnemies1(lvlCanvas);
-        waterCurrents = createWaterCurrents(lvlCanvas);
+        waterCurrents = createWaterCurrents1(lvlCanvas);
     }
     else if (level == 2){
         barriers = createBarrier2(lvlCanvas);
@@ -1041,7 +1151,6 @@ function renderLevel(level){
         jumpPuddles = createJumpPuddle2(lvlCanvas);
         respawnAnchors = populateSaves2(lvlCanvas);
         enemies = createEnemies2(lvlCanvas);
-
     }
     else if (level == 3){
         barriers = createBarrier3(lvlCanvas);
@@ -1054,12 +1163,17 @@ function renderLevel(level){
         interactableItems = createInteractables4(lvlCanvas);
         jumpPuddles = createJumpPuddle4(lvlCanvas);
         respawnAnchors = populateSaves4(lvlCanvas);
+        enemies = createEnemies4(lvlCanvas);
+        waterCurrents = createWaterCurrents4(lvlCanvas);
+
     }
     else if (level == 5){
         barriers = createBarrier5(lvlCanvas);
         interactableItems = createInteractables5(lvlCanvas);
         jumpPuddles = createJumpPuddle5(lvlCanvas);
-        respawnAnchors = populateSaves5(lvlCanvas);
+        respawnAnchors = populateSaves1(lvlCanvas);
+        enemies = createEnemies1(lvlCanvas);
+        waterCurrents = createWaterCurrents1(lvlCanvas);
     }
     else {alert("ERROR: LEVEL NOT FOUND")}
     //reRender();
@@ -1109,4 +1223,5 @@ window.addEventListener("flareLanded", (sfx, sfy) => {
   lvlLayout.fillStyle = "Red";
   lvlLayout.fillRect(400, 400, rectSize*2, rectSize);
 })
+loadLevel(4);//change number to load different levels
 
