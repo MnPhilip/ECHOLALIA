@@ -1083,7 +1083,7 @@ function levelSelectDisplay() {
         const lock = button.querySelector(".level__lock");
         if (level <= highestUnlocked) {//if it is level 1 make it seem that it is unlocked
             button.disabled = false;//make button clickable
-          button.classList.remove("is-locked");//remove the faded level cover
+            button.classList.remove("is-locked");//remove the faded level cover
             if (lock) {
               lock.hidden = true;//remove the lock png
             }
@@ -1109,7 +1109,7 @@ function isUnlocked(level){
 
 function gointoLevel(level){
   if(!isUnlocked(level) /*|| level !==1*/){
-    return;
+    //return;
   }
   loadLevel(level);
 }
@@ -1155,7 +1155,7 @@ function renderLevel(level){
     else if (level == 3){
         barriers = createBarrier3(lvlCanvas);
         interactableItems = createInteractables3(lvlCanvas);
-        jumpPuddles = createJumpPuddle1(lvlCanvas);
+        jumpPuddles = createJumpPuddle3(lvlCanvas);
         respawnAnchors = populateSaves3(lvlCanvas);
     }
     else if (level == 4){
