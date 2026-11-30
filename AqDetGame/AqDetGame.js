@@ -44,7 +44,7 @@ bckgrndCanvas.style.height = window.innerHeight;
 
 
 let puddleCheck = false; //prevent teleport bug false means able to use puddles
-var currentLevel = 4;
+var currentLevel = 1;
 var currentScreen = 0;
 
 
