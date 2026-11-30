@@ -15,11 +15,7 @@ window.main = () => {
     // updatePhysics();
    
     window.cancelAnimationFrame(stopMain);
-   
-   
 }
-
-
 
 
 const canvas = document.getElementById('PlrDisplay');
@@ -30,16 +26,12 @@ canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
 
-
-
 const lvlCanvas = document.getElementById('LevelDisplay');
 const lvlLayout = lvlCanvas.getContext("2d"); //CANVAS LAYER FOR LEVEL LAYOUT, MOVEMENT/INTERACTABLES
 lvlCanvas.style.width = window.innerWidth;
 lvlCanvas.style.height = window.innerHeight;
 lvlCanvas.width = window.innerWidth;
 lvlCanvas.height = window.innerHeight;
-
-
 
 
 const bckgrndCanvas = document.getElementById('BackgroundDisplay');
@@ -51,7 +43,7 @@ bckgrndCanvas.style.height = window.innerHeight;
 
 
 
-
+let puddleCheck = false; //prevent teleport bug false means able to use puddles
 var currentLevel = 0;
 var currentScreen = 0;
 
@@ -59,22 +51,6 @@ var currentScreen = 0;
 
 
 const rectSize = 60;
-
-// Sammy Sprite
-//const SAMMY_PATH = "/Users/catalinaescano/Desktop/VCS/Senior Project/ECHOLALIA/AqDetGame/Senior Project Art/Sammy Davis";
-const SAMMY_PATH = "ECHOLALIA/AqDetGame/Senior Project Art/Sammy Davis/";
-const SAMMY_DRAW_SIZE = 64;
-
-const sammySprites = {
-  //idle: loadImage(SAMMY_PATH + "Player Idle.png"),
-  //walk: loadImage(SAMMY_PATH + "Player Walk.png"),
-  //jump: loadImage(SAMMY_PATH + "Player Jump.png"),
-};
-let sammyPose = "idle";
-let sammyFacingLeft = false;
-// Sammy Sprite
-
-
 var rectX; //player PlaceHolder
 var rectY;
 //INTERACTABLES MERGE
@@ -100,6 +76,8 @@ var currObj = -1;
 //INTERACTABLES MERGE
 
 
+
+
 var moveDistanceX;
 var moveDistanceY;
 const NO_MOVEMENT = 0;
@@ -118,15 +96,15 @@ let gameStart = false;
 
 const spawnArr = [
     {
-        spawnPoints: level2spawn
+         spawnPoints: level1spawn
     }
 ];
-
 
 let spawnIndex = 0;
 
 
 
+alert("here");
 
 
 
@@ -140,10 +118,35 @@ const interactableSize = 80;
 
 
 
-const barriers = createBarrier(lvlCanvas);
-const interactableItems = createInteractables(lvlCanvas);
-const jumpPuddles = createJumpPuddle(lvlCanvas);
-const respawnAnchors = populateSaves(lvlCanvas);
+var barriers //= createBarrier(lvlCanvas);
+var interactableItems// = createInteractables(lvlCanvas);
+var jumpPuddles //= createJumpPuddle(lvlCanvas);
+var respawnAnchors// = populateSaves(lvlCanvas);
+
+
+var waterCurrents = [];
+
+const CURRENT_TYPES = {
+    gentle: { speed: 60 },
+    strong: { speed: 120 }
+};
+
+let currentAnimationId = null;
+let lastCurrentFrame = null;
+
+
+var enemies = [];
+
+const UrchinImage = new Image();
+UrchinImage.src = "AqDetImport/UrchinEnemy.png";
+
+
+
+UrchinImage.onload = function() {
+    if (gameStart) {
+        drawActors();
+    }
+};
 
 
 
@@ -183,7 +186,11 @@ function drawObjectBarriers() {
     // lvlLayout.clearRect(0, 0, canvas.width, canvas.height);
     for (const obj of interactableItems[currentScreen]) {
         lvlLayout.strokeStyle = 'red';
-        lvlLayout.strokeRect(obj.x, obj.y, obj.width, obj.height);
+        lvlLayout.strokeRect(
+            obj.x, 
+            obj.y, 
+            obj.width, 
+            obj.height);
     }
 }
 
@@ -225,6 +232,65 @@ function drawJumpPuddles() {
 }
 
 
+function collidesWithJumpPuddle(x, y, puddle) {
+    return (
+        x < puddle.x + puddle.width &&
+        x + rectSize > puddle.x &&
+        y < puddle.y + puddle.height &&
+        y + rectSize > puddle.y
+    );
+}
+
+
+
+
+function checkJumpPuddle() {
+    const puddles = jumpPuddles[currentScreen];
+    
+    // Check if the player is standing on a puddle
+    let puddleIndex = -1;
+    for (let i = 0; i < puddles.length; i++) {
+        if (collidesWithJumpPuddle(rectX, rectY, puddles[i])) {
+            puddleIndex = i;
+            break;
+        }
+    }
+    if (puddleIndex === -1) {
+        puddleLocked = false;
+        return;
+    }
+
+    // Prevent repeated teleportaton
+    if (puddleLocked) {
+        return;
+    }
+
+  
+    let destinationIndex;
+    if(puddleIndex == 0){
+        destinationIndex = 1;
+    }else{
+        destinationIndex = 0;
+    }
+    const destination = puddles[destinationIndex];
+
+    const newX = destination.x +  (destination.width - rectSize) / 2;
+
+    const newY = destination.y + (destination.height - rectSize) / 2;
+
+    // Prevent teleporting inside a wall
+    if (collidesWithBarrier(newX, newY) || collidesWithObject(newX, newY) || collidesWithEnemy(newX, newY)) {
+        return;
+    }
+    // Teleport player to new coors
+    rectX = newX;
+    rectY = newY;
+
+    // Lock until player moves off the destination puddle so they dont tp infinitely
+    puddleLocked = true;
+
+    drawActors();
+}
 
 
 function drawInteractables() {
@@ -234,57 +300,188 @@ function drawInteractables() {
     }
 }
 
-// Sammy sprite loading and drawing functions
-function loadImage(src) {
-  const img = new Image();
-  img.onload = () => { if (gameStart) drawAll(); };
-  img.onerror = () => console.error("Could not load image:", src);
-  img.src = src;
-  return img;
+
+
+function drawWaterCurrents() {
+    if (!waterCurrents[currentScreen]) {
+        return;
+    }
+
+    lvlLayout.save();
+
+    lvlLayout.fillStyle = "rgba(148, 210, 231, 0.5)";
+    lvlLayout.strokeStyle = "lightblue";
+    lvlLayout.lineWidth = 3;
+
+    for (const current of waterCurrents[currentScreen]) {
+        lvlLayout.fillRect(
+            current.x,
+            current.y,
+            current.width,
+            current.height
+        );
+
+        lvlLayout.strokeRect(
+            current.x,
+            current.y,
+            current.width,
+            current.height
+        );
+    }
+
+    lvlLayout.restore();
 }
 
-function imageReady(img) {
-  return img.complete && img.naturalWidth !== 0;
+
+
+function drawEnemy() {
+    if (!enemies[currentScreen]) {
+        return;
+    }
+
+    for (const enemy of enemies[currentScreen]) {
+        if (UrchinImage.complete && UrchinImage.naturalWidth > 0) {
+            playerPH.drawImage(
+                UrchinImage,
+                enemy.x,
+                enemy.y,
+                enemy.width,
+                enemy.height
+            );
+        } else {
+            playerPH.fillStyle = enemy.color;
+            playerPH.fillRect(
+                enemy.x,
+                enemy.y,
+                enemy.width,
+                enemy.height
+            );
+        }
+    }
 }
 
-function drawPlayer() {
-  const size = SAMMY_DRAW_SIZE;
-  const drawX = Math.round(rectX + (rectSize - size) / 2);
-  const drawY = Math.round(rectY + (rectSize - size) / 2);
-  const sprite = sammySprites[sammyPose];
+function drawActors() {
+    playerPH.clearRect(0, 0, canvas.width, canvas.height);
 
-  if (!imageReady(sprite)) {               // green square until the PNG loads
+    drawEnemy();
+
     playerPH.fillStyle = "green";
     playerPH.fillRect(rectX, rectY, rectSize, rectSize);
-    return;                                // no drawAll() here, so no infinite loop
-  }
-
-  playerPH.imageSmoothingEnabled = false;
-  if (sammyFacingLeft) {
-    playerPH.save();
-    playerPH.translate(drawX + size, drawY);
-    playerPH.scale(-1, 1);
-    playerPH.drawImage(sprite, 0, 0, size, size);
-    playerPH.restore();
-  } else {
-    playerPH.drawImage(sprite, drawX, drawY, size, size);
-  }
 }
 
-// Redraws the whole screen: level layer + player layer
-function drawAll() {
-  lvlLayout.clearRect(0, 0, lvlCanvas.width, lvlCanvas.height);
-  drawBarriers();
-  drawInteractables();
-  drawJumpPuddles();
 
 
-  playerPH.clearRect(0, 0, canvas.width, canvas.height);
-  drawPlayer();
-  //playerPH.fillStyle = "green";                        // TEST: old square back
-  //playerPH.fillRect(rectX, rectY, rectSize, rectSize); 
+
+
+function collidesWithEnemy(x, y) {
+    if (!enemies[currentScreen]) {
+        return false;
+    }
+
+    for (const enemy of enemies[currentScreen]) {
+        if (
+            x < enemy.x + enemy.width &&
+            x + rectSize > enemy.x &&
+            y < enemy.y + enemy.height &&
+            y + rectSize > enemy.y
+        ) {
+            return true;
+        }
+    }
+
+    return false;
 }
-//Sammy sprite loading and drawing functions
+
+
+
+
+function WCCollision(deltaTime) {
+    if (!gameStart) {
+        return;
+    }
+
+    if (!waterCurrents[currentScreen]) {
+        return;
+    }
+
+    for (const current of waterCurrents[currentScreen]) {
+
+        // Check if player overlaps water current
+        if (
+            rectX < current.x + current.width &&
+            rectX + rectSize > current.x &&
+            rectY < current.y + current.height &&
+            rectY + rectSize > current.y
+        ) {
+
+            const currentType = CURRENT_TYPES[current.type];
+
+            if (!currentType) {
+                continue;
+            }
+
+            const movement = currentType.speed * deltaTime;
+
+            elementMovement(current.direction, movement);
+        }
+    }
+}
+
+
+
+
+function elementMovement(direction, movement) {
+
+    if (!direction || !Number.isFinite(movement)) {
+        return;
+    }
+
+    const length = Math.hypot(direction.x, direction.y);
+
+    if (!Number.isFinite(length) || length === 0) {
+        return;
+    }
+
+    const moveX = (direction.x / length) * movement;
+    const moveY = (direction.y / length) * movement;
+
+    // Use existing player movement function
+    reRender(moveX, moveY);
+}
+
+
+
+function waterCurrentLoop(timestamp) {
+    currentAnimationId = null;
+
+    if (!gameStart) {
+        lastCurrentFrame = null;
+        return;
+    }
+
+    const deltaTime = lastCurrentFrame === null
+        ? 0
+        : Math.min((timestamp - lastCurrentFrame) / 1000, 0.05);
+
+    lastCurrentFrame = timestamp;
+
+    WCCollision(deltaTime);
+
+    currentAnimationId =
+        requestAnimationFrame(waterCurrentLoop);
+}
+
+function startWaterCurrentLoop() {
+    if (currentAnimationId !== null) {
+        return;
+    }
+
+    lastCurrentFrame = null;
+    currentAnimationId =
+        requestAnimationFrame(waterCurrentLoop);
+}
+
+
 
 // returns true if player has reached left-most area, to proceed to the next screen
 function reachScreenEnd(rectX) {
@@ -309,45 +506,37 @@ function updateCheckPoint(checknum){
 }
 
 
-// function spawn(){
-//     const spawnPoint = getSpawnPoint();
-//     currentScreen = spawnPoint.screen;
-//     rectX = spawnPoint.x;
-//     rectY = spawnPoint.y;
-//     //alert("X: " + rectX  + "\n Y" + rectY)
-//     playerPH.clearRect(0, 0, canvas.width, canvas.height);
-//     lvlLayout.clearRect(0, 0, lvlCanvas.width, lvlCanvas.height);
-
-
-//     drawBarriers();
-//     drawInteractables();
-//     drawJumpPuddles();//draw movement element
-
-
-//     playerPH.fillStyle = "green";
-//     playerPH.fillRect(rectX, rectY, rectSize, rectSize);
-   
-
-
-   
-//     // canvasTemp = document.getElementById("LayoutDisplay");
-//     // playerPHTEMP = canvasTemp.getContext("2d");
-//     // playerPHTEMP.fillStyle("red");
-//     // playerPHTEMP.fillRect(300, 300, rectSize, rectSize);
-// }
-
-// 
-
-// Sammy's spawn function, which sets the player's position to the current spawn point and draws the level and player
 function spawn(){
+    puddleLocked = false;
     const spawnPoint = getSpawnPoint();
     currentScreen = spawnPoint.screen;
     rectX = spawnPoint.x;
     rectY = spawnPoint.y;
+    //alert("X: " + rectX  + "\n Y" + rectY)
+    playerPH.clearRect(0, 0, canvas.width, canvas.height);
+    lvlLayout.clearRect(0, 0, lvlCanvas.width, lvlCanvas.height);
 
-    sammyPose = "idle";   // start each spawn standing still
-    drawAll();            // clears both canvases, draws level + Sammy
+
+    drawBarriers();
+    drawInteractables();
+    drawJumpPuddles();//draw movement element
+    drawWaterCurrents();
+
+
+   // playerPH.fillStyle = "green";
+    //playerPH.fillRect(rectX, rectY, rectSize, rectSize);
+   drawActors();
+
+
+   
+    // canvasTemp = document.getElementById("LayoutDisplay");
+    // playerPHTEMP = canvasTemp.getContext("2d");
+    // playerPHTEMP.fillStyle("red");
+    // playerPHTEMP.fillRect(300, 300, rectSize, rectSize);
 }
+
+
+
 
 function respawn(){
     spawn();
@@ -417,206 +606,142 @@ function removeOldCharacter() {
 
 
 
-// function reRender(movePosX, movePosY) {
-
-
-//     const newX = rectX + movePosX;
-//     const newY = rectY + movePosY;
-
-
-//     // Check if player reached the left edge
-//     if (reachScreenEnd(newX)) {
-
-
-//         // Check if this is the last screen
-//         if (currentScreen === 3) {
-//             //alert("Level done");
-//             levelCompleted();
-//             return;
-//         }
-
-
-//         // Unlock the next checkpoint
-//         updateCheckPoint(currentScreen + 1);
-
-
-//         // Change to next screen
-//         currentScreen++;
-
-
-//         // Get new screen coordinates
-//         const coordinates =
-//             spawnArr[currentLevel].spawnPoints[currentScreen];
-
-
-//         rectX = coordinates.x;
-//         rectY = coordinates.y;
-
-
-//         // New screen spawn coords using newer implementation
-//         // var coordinates = {
-//         //     x: respawnAnchors[currentScreen].x,
-//         //     y: respawnAnchors[currentScreen].y
-//         // }
-
-
-//         // rectX = coordinates.x;
-//         // rectY = coordinates.y;
-
-
-//         // Draw new screen
-//         playerPH.clearRect(0, 0, canvas.width, canvas.height);
-//     lvlLayout.clearRect(0, 0, lvlCanvas.width, lvlCanvas.height);
-
-
-//         drawBarriers();
-//         drawInteractables();
-//         drawJumpPuddles();
-
-
-//         playerPH.fillStyle = "green";
-//         playerPH.fillRect(rectX, rectY, rectSize, rectSize);
-
-
-//         return;
-//     }
-
-
-//     // Check collisions before normal movement
-//     if (collidesWithBarrier(rectX + movePosX, rectY + movePosY) || collidesWithObject(rectX+movePosX, rectY+movePosY)) {
-//         return;
-//     }
-
-
-//     // Clear old player
-//     playerPH.clearRect(rectX, rectY, canvas.width, canvas.height);
-
-
-//     // Update position
-//     rectX = newX;
-//     rectY = newY;
-
-
-//    // Update bubble position before drawing
-// if (currObj != -1 && interactActive) {
-
-
-//     const obj = interactableItems[currentScreen][currObj];
-
-
-//     if (obj.type == pushBlock && obj.activated) {
-
-
-//         obj.x += movePosX;
-//         obj.y += movePosY;
-
-
-//     } else if (obj.type == bubble && obj.activated) {
-
-
-//         obj.x += movePosX;
-//         obj.y += movePosY;
-
-
-//         if (movePosX != 0 || movePosY != 0) {
-//             bubbleCounter--;
-
-
-//             if (bubbleCounter <= 0) {
-//                 bubblePop();
-//             }
-//         }
-//     }
-// }
-
-
-// // Clear old level drawings
-// lvlLayout.clearRect(0, 0, lvlCanvas.width, lvlCanvas.height);
-
-
-// // Redraw environment at updated positions
-// drawBarriers();
-// drawInteractables();
-// drawJumpPuddles();
-//     //NOTE: Required changing interactableLoc, AND uses "currObj which may not work anymore"
-
-
-//     // Draw player
-//     playerPH.fillStyle = "green";
-//     playerPH.fillRect(rectX, rectY, rectSize, rectSize);
-// }
-
-// Sammy's reRender function, which handles player movement, collision detection, and screen transitions
 function reRender(movePosX, movePosY) {
+
 
     const newX = rectX + movePosX;
     const newY = rectY + movePosY;
+    if (collidesWithEnemy(newX, newY)) {
+    respawn();
+    return;
+}
+
 
     // Check if player reached the left edge
     if (reachScreenEnd(newX)) {
 
+
         // Check if this is the last screen
         if (currentScreen === 3) {
+            //alert("Level done");
             levelCompleted();
             return;
         }
 
+
         // Unlock the next checkpoint
         updateCheckPoint(currentScreen + 1);
 
+
         // Change to next screen
         currentScreen++;
+
 
         // Get new screen coordinates
         const coordinates =
             spawnArr[currentLevel].spawnPoints[currentScreen];
 
+
         rectX = coordinates.x;
         rectY = coordinates.y;
 
+
+        // New screen spawn coords using newer implementation
+        // var coordinates = {
+        //     x: respawnAnchors[currentScreen].x,
+        //     y: respawnAnchors[currentScreen].y
+        // }
+
+
+        // rectX = coordinates.x;
+        // rectY = coordinates.y;
+
+
         // Draw new screen
-        drawAll();
+        playerPH.clearRect(0, 0, canvas.width, canvas.height);
+        lvlLayout.clearRect(0, 0, lvlCanvas.width, lvlCanvas.height);
+
+
+        drawBarriers();
+        drawInteractables();
+        drawJumpPuddles();
+
+
+        //playerPH.fillStyle = "green";
+        //playerPH.fillRect(rectX, rectY, rectSize, rectSize);
+        drawActors();
+
         return;
     }
 
+
     // Check collisions before normal movement
-    if (collidesWithBarrier(newX, newY) || collidesWithObject(newX, newY)) {
-        drawAll();   // still redraw so Sammy turns to face the wall
+    if (collidesWithBarrier(rectX + movePosX, rectY + movePosY) || collidesWithObject(rectX+movePosX, rectY+movePosY)) {
         return;
     }
+
+
+    // Clear old player
+    playerPH.clearRect(rectX, rectY, canvas.width, canvas.height);
+
 
     // Update position
     rectX = newX;
     rectY = newY;
 
-    // Move the active bubble / push block along with the player
-    if (currObj != -1 && interactActive) {
 
-        const obj = interactableItems[currentScreen][currObj];
+   // Update bubble position before drawing
+if (currObj != -1 && interactActive) {
 
-        if (obj.type == pushBlock && obj.activated) {
 
-            obj.x += movePosX;
-            obj.y += movePosY;
+    const obj = interactableItems[currentScreen][currObj];
 
-        } else if (obj.type == bubble && obj.activated) {
 
-            obj.x += movePosX;
-            obj.y += movePosY;
+    if (obj.type == pushBlock && obj.activated) {
 
-            if (movePosX != 0 || movePosY != 0) {
-                bubbleCounter--;
 
-                if (bubbleCounter <= 0) {
-                    bubblePop();
-                }
+        obj.x += movePosX;
+        obj.y += movePosY;
+
+
+    } else if (obj.type == bubble && obj.activated) {
+
+
+        obj.x += movePosX;
+        obj.y += movePosY;
+
+
+        if (movePosX != 0 || movePosY != 0) {
+            bubbleCounter--;
+
+
+            if (bubbleCounter <= 0) {
+                bubblePop();
             }
         }
     }
-
-    // Redraw level + player at updated positions
-    drawAll();
 }
+
+
+// Clear old level drawings
+lvlLayout.clearRect(0, 0, lvlCanvas.width, lvlCanvas.height);
+
+
+// Redraw environment at updated positions
+drawBarriers();
+drawInteractables();
+drawJumpPuddles();
+    //NOTE: Required changing interactableLoc, AND uses "currObj which may not work anymore"
+
+
+    // Draw player
+    //playerPH.fillStyle = "green";
+   // playerPH.fillRect(rectX, rectY, rectSize, rectSize);
+   checkJumpPuddle();
+   drawActors();
+}
+
+
 
 
 // moves the player a fixed amount, depending on the key pressed (WASD)
@@ -639,17 +764,8 @@ function moveCharacterWASD(moveKeys) {
     if (moveKeys.has('d')){
         moveDistanceX += STANDARD_MOVEMENT;
     }
-    
-    // Update Sammy's facing direction and pose based on movement
-    if (moveKeys.has('a')) sammyFacingLeft = true;
-    if (moveKeys.has('d')) sammyFacingLeft = false;
-    sammyPose = (moveDistanceX !== 0 || moveDistanceY !== 0) ? "walk" : "idle";
-    // Update Sammy's sprite based on pose
-
-
     //alert(moveDistanceX + " " + moveDistanceY);
     reRender(moveDistanceX, moveDistanceY);
-
 }
 
 
@@ -679,19 +795,16 @@ window.addEventListener("keydown", (e) => {
         pressedKeys.has("s") ||
         pressedKeys.has("d")) {
 
-
+       // alert("moving");    
         lastKeyPressed = e.key.toLowerCase();
         moveCharacterWASD(pressedKeys);
     }
 });
-window.addEventListener('keyup', () => {
+window.addEventListener('keyup', (event) => {
+    // Remove the key from the Set when released
+    // alert("keyup");
+    // pressedKeys.delete(event.key.toLowerCase());
     pressedKeys.clear();
-    // Reset Sammy's pose to idle when no movement keys are pressed
-    if (gameStart) {
-        sammyPose = "idle";
-        drawAll();
-    }
-    // Sammy's facing direction remains unchanged on keyup, so no need to reset it here
 });
 
 
@@ -887,7 +1000,7 @@ function isUnlocked(level){
 
 
 function gointoLevel(level){
-  if(!isUnlocked(level) || level !==1){
+  if(!isUnlocked(level) /*|| level !==1*/){
     return;
   }
   loadLevel(level);
@@ -897,19 +1010,58 @@ function gointoLevel(level){
 
 
 function loadLevel(level) {
-    if (level !== 1) return; // Add Level 2-5 data before enabling them.
+    // if (level !== 1) return; // Add Level 2-5 data before enabling them.
     currentLevel = level - 1;
     currentScreen = 0;
     spawnIndex = 0;
+    renderLevel(level);
     pressedKeys.clear();
     document.getElementById("currentLevelTitle").textContent = `Level ${level}`;
     levelMenu.hidden = true;
     gameScreen.hidden = false;
     gameStart = true;
     spawn();
+    startWaterCurrentLoop();
 }
 
-
+function renderLevel(level){
+     enemies = [[], [], [], []];
+     waterCurrents = [[], [], [], []];
+    if (level == 1){
+        barriers = createBarrier1(lvlCanvas);
+        interactableItems = createInteractables1(lvlCanvas);
+        jumpPuddles = createJumpPuddle1(lvlCanvas);
+        respawnAnchors = populateSaves1(lvlCanvas);
+        enemies = createEnemies1(lvlCanvas);
+        waterCurrents = createWaterCurrents(lvlCanvas);
+    }
+    else if (level == 2){
+        barriers = createBarrier2(lvlCanvas);
+        interactableItems = createInteractables2(lvlCanvas);
+        jumpPuddles = createJumpPuddle2(lvlCanvas);
+        respawnAnchors = populateSaves2(lvlCanvas);
+    }
+    else if (level == 3){
+        barriers = createBarrier3(lvlCanvas);
+        interactableItems = createInteractables3(lvlCanvas);
+        jumpPuddles = createJumpPuddle1(lvlCanvas);
+        respawnAnchors = populateSaves3(lvlCanvas);
+    }
+    else if (level == 4){
+        barriers = createBarrier4(lvlCanvas);
+        interactableItems = createInteractables4(lvlCanvas);
+        jumpPuddles = createJumpPuddle4(lvlCanvas);
+        respawnAnchors = populateSaves4(lvlCanvas);
+    }
+    else if (level == 5){
+        barriers = createBarrier5(lvlCanvas);
+        interactableItems = createInteractables5(lvlCanvas);
+        jumpPuddles = createJumpPuddle5(lvlCanvas);
+        respawnAnchors = populateSaves5(lvlCanvas);
+    }
+    else {alert("ERROR: LEVEL NOT FOUND")}
+    //reRender();
+}
 
 
 function levelCompleted(){
@@ -955,6 +1107,4 @@ window.addEventListener("flareLanded", (sfx, sfy) => {
   lvlLayout.fillStyle = "Red";
   lvlLayout.fillRect(400, 400, rectSize*2, rectSize);
 })
-
-
 
