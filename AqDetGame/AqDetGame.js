@@ -151,8 +151,6 @@ UrchinImage.onload = function() {
 };
 
 
-
-
 function start(){
     // canvas.style.width = '1308px';
     // canvas.style.height = '649px';
@@ -190,7 +188,9 @@ function drawBarriers() {
         lvlLayout.fillStyle = b.color;
         lvlLayout.fillRect(b.x,b.y,b.width,b.height);
     }
-    drawObjectBarriers();
+    // Commented out for now, as it was only used for debugging purposes
+    //drawObjectBarriers();
+
 }
     
 
@@ -347,11 +347,31 @@ function checkJumpPuddle() {
 }
 
 
+// function drawInteractables() {
+//     for (const d of interactableItems[currentScreen]) {
+//         lvlLayout.fillStyle = d.color;
+//         lvlLayout.fillRect(d.x,d.y,d.width,d.height);
+//     }
+// }
+
+// Draws interactables on the level canvas, including special handling for bubbles.
+// Included Rocket and Signal Flare drawing functions. Also draws the flare pad if applicable.
 
 function drawInteractables() {
     for (const d of interactableItems[currentScreen]) {
+        if (d.type == bubble) {
+            drawBubbleOnLevel(d);
+            continue;
+        }
+        if (d.type == signalFlare && typeof drawSignalFlare === "function") {
+            drawSignalFlare(d);
+            continue;
+        }
         lvlLayout.fillStyle = d.color;
-        lvlLayout.fillRect(d.x,d.y,d.width,d.height);
+        lvlLayout.fillRect(d.x, d.y, d.width, d.height);
+    }
+    if (typeof drawFlarePad === "function") {
+        drawFlarePad();
     }
 }
 
@@ -414,16 +434,24 @@ function drawEnemy() {
         }
     }
 }
+// function drawActors() {
+//     playerPH.clearRect(0, 0, canvas.width, canvas.height);
 
+//     drawEnemy();
+
+//     playerPH.fillStyle = "green";
+//     playerPH.fillRect(rectX, rectY, rectSize, rectSize);
+// }
+
+// Replacing function above with Sammy sprite drawing
 function drawActors() {
     playerPH.clearRect(0, 0, canvas.width, canvas.height);
 
     drawEnemy();
-
-    playerPH.fillStyle = "green";
-    playerPH.fillRect(rectX, rectY, rectSize, rectSize);
+    drawPlayer();  
+    drawActiveBubble();
 }
-
+// Replacing function above with Sammy sprite drawing End
 
 
 
@@ -820,6 +848,10 @@ function moveCharacterWASD(moveKeys) {
     if (moveKeys.has('d')){
         moveDistanceX += STANDARD_MOVEMENT;
     }
+
+    // Update Sammy's pose based on movement
+    updateSammyPose(moveKeys, moveDistanceX, moveDistanceY);
+
     //alert(moveDistanceX + " " + moveDistanceY);
     reRender(moveDistanceX, moveDistanceY);
 }
@@ -856,13 +888,22 @@ window.addEventListener("keydown", (e) => {
         moveCharacterWASD(pressedKeys);
     }
 });
-window.addEventListener('keyup', (event) => {
-    // Remove the key from the Set when released
-    // alert("keyup");
-    // pressedKeys.delete(event.key.toLowerCase());
-    pressedKeys.clear();
-});
+// window.addEventListener('keyup', (event) => {
+//     // Remove the key from the Set when released
+//     // alert("keyup");
+//     // pressedKeys.delete(event.key.toLowerCase());
+//     pressedKeys.clear();
+// });
 
+// Replacing function above to test Sammy sprite idle pose on key release
+window.addEventListener('keyup', () => {
+    pressedKeys.clear();
+    if (gameStart) {
+        setSammyIdle();
+        drawActors();
+    }
+});
+// End of test function
 
 ////INTERACTABLES IMPLEMENTATION
 
@@ -1088,6 +1129,7 @@ function loadLevel(level) {
     gameScreen.hidden = false;
     setupMenu.hidden = true;
     gameStart = true;
+    if (typeof resetFlarePad === "function") resetFlarePad();
     spawn();
     startWaterCurrentLoop();
 }
