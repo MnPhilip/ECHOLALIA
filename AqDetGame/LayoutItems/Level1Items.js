@@ -3,23 +3,23 @@ const barriers =  [
     [ // screen 0
         { // bottom barrier
             x: 0,
-            y: canvas.height - SEAWEED_SIZE,
-            width: canvas.width,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE,
+            width: window.GAME_WIDTH,
             height: SEAWEED_SIZE,
             color: "aqua"
         },
         { // top barrier
             x: 0,
             y: 0,
-            width: canvas.width,
+            width: window.GAME_WIDTH,
             height: SEAWEED_SIZE,
             color: "green"
         },
         { // right barrier
-            x: canvas.width - SEAWEED_SIZE,
+            x: window.GAME_WIDTH - SEAWEED_SIZE,
             y: 0,
             width: SEAWEED_SIZE,
-            height: canvas.height,
+            height: window.GAME_HEIGHT,
             color: "aqua"
          },
 
@@ -28,28 +28,28 @@ const barriers =  [
         {
             x: 0,
             y: SEAWEED_SIZE,
-            width: canvas.width / 2 - SEAWEED_SIZE,
+            width: window.GAME_WIDTH / 2 - SEAWEED_SIZE,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
         },
         {
             x: 0,
             y: SEAWEED_SIZE * 2,
-            width: canvas.width / 2 - SEAWEED_SIZE * 2,
+            width: window.GAME_WIDTH / 2 - SEAWEED_SIZE * 2,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
         },
         {
             x: 0,
             y: SEAWEED_SIZE * 3,
-            width: canvas.width / 2 - SEAWEED_SIZE * 3,
+            width: window.GAME_WIDTH / 2 - SEAWEED_SIZE * 3,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
         },
         {
             x: 0,
             y: SEAWEED_SIZE * 4,
-            width: canvas.width / 2 - SEAWEED_SIZE * 4,
+            width: window.GAME_WIDTH / 2 - SEAWEED_SIZE * 4,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
         },
@@ -58,29 +58,29 @@ const barriers =  [
         // bottoms blocks of seaweed barriers
         {
             x: 0,
-            y: canvas.height - SEAWEED_SIZE * 2,
-            width: canvas.width / 2 - SEAWEED_SIZE,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE * 2,
+            width: window.GAME_WIDTH / 2 - SEAWEED_SIZE,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
         },
         {
             x: 0,
-            y: canvas.height - SEAWEED_SIZE * 3,
-            width: canvas.width / 2 - SEAWEED_SIZE * 2,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE * 3,
+            width: window.GAME_WIDTH / 2 - SEAWEED_SIZE * 2,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
         },
         {
             x: 0,
-            y: canvas.height - SEAWEED_SIZE * 4,
-            width: canvas.width / 2 - SEAWEED_SIZE * 3,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE * 4,
+            width: window.GAME_WIDTH / 2 - SEAWEED_SIZE * 3,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
         },
         {
             x: 0,
-            y: canvas.height - SEAWEED_SIZE * 5,
-            width: canvas.width / 2 - SEAWEED_SIZE * 4,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE * 5,
+            width: window.GAME_WIDTH / 2 - SEAWEED_SIZE * 4,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
         },
@@ -89,22 +89,22 @@ const barriers =  [
        
         // generic beach barriers (shells?)
         {
-            x: canvas.width / 2 + SEAWEED_SIZE * 3,
-            y: canvas.height / 2,
+            x: window.GAME_WIDTH / 2 + SEAWEED_SIZE * 3,
+            y: window.GAME_HEIGHT / 2,
             width: SEAWEED_SIZE,
             height: SEAWEED_SIZE,
             color: "LightCoral"
         },
         {
-            x: canvas.width / 4,
-            y: canvas.height / 2 + SEAWEED_SIZE,
+            x: window.GAME_WIDTH / 4,
+            y: window.GAME_HEIGHT / 2 + SEAWEED_SIZE,
             width: SEAWEED_SIZE,
             height: SEAWEED_SIZE,
             color: "LightCoral"
         },
         {
-            x: canvas.width / 4 + SEAWEED_SIZE * 4,
-            y: canvas.height / 2 - SEAWEED_SIZE * 2,
+            x: window.GAME_WIDTH / 4 + SEAWEED_SIZE * 4,
+            y: window.GAME_HEIGHT / 2 - SEAWEED_SIZE * 2,
             width: SEAWEED_SIZE,
             height: SEAWEED_SIZE,
             color: "LightCoral"
@@ -112,8 +112,8 @@ const barriers =  [
        
         { // deep water
             /*
-           x: canvas.width / 10,
-            y: canvas.height / 2 - PUDDLE_SIZE * 2.5,
+           x: window.GAME_WIDTH / 10,
+            y: window.GAME_HEIGHT / 2 - PUDDLE_SIZE * 2.5,
             width: PUDDLE_SIZE,
             height: PUDDLE_SIZE * 5,
            color: "purple"
@@ -126,30 +126,30 @@ const barriers =  [
     [ // screen 1
         { // bottom barrier
             x: 0,
-            y: canvas.height - SEAWEED_SIZE,
-            width: canvas.width,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE,
+            width: window.GAME_WIDTH,
             height: SEAWEED_SIZE,
             color: "Aqua"
         },
         { // top barrier
             x: 0,
             y: 0,
-            width: canvas.width,
+            width: window.GAME_WIDTH,
             height: SEAWEED_SIZE,
             color: "Green"
         },
         { // right barrier
-            x: canvas.width - SEAWEED_SIZE,
+            x: window.GAME_WIDTH - SEAWEED_SIZE,
             y: 0,
             width: SEAWEED_SIZE,
-            height: canvas.height,
+            height: window.GAME_HEIGHT,
             color: "DarkBlue"
          },
          { // left barrier
             x: 0,
             y: 0,
             width: SEAWEED_SIZE,
-            height: canvas.height / 2,
+            height: window.GAME_HEIGHT / 2,
             color: "DarkBlue"
          },
 
@@ -159,62 +159,62 @@ const barriers =  [
             x: ROCKET_SIZE * 2,
             y: SEAWEED_SIZE,
             width: SEAWEED_SIZE,
-            height: canvas.height / 6 + rectSize / 2,
+            height: window.GAME_HEIGHT / 6 + rectSize / 2,
             color: "SeaGreen"
          },
          { // top left horizontal barrier
             x: ROCKET_SIZE * 2 + SEAWEED_SIZE,
-            y: canvas.height / 6 + rectSize / 2,
+            y: window.GAME_HEIGHT / 6 + rectSize / 2,
             width: rectSize * 3,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
          },
          { // top right horizontal barrier
-            x: canvas.width / 2.5,
-            y: canvas.height / 6 + rectSize / 2,
-            width: canvas.width / 3,
+            x: window.GAME_WIDTH / 2.5,
+            y: window.GAME_HEIGHT / 6 + rectSize / 2,
+            width: window.GAME_WIDTH / 3,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
          },
          { // right-most vertical barrier
-            x: canvas.width / 2.5 + canvas.width / 3,
-            y: canvas.height / 6 + rectSize / 2,
+            x: window.GAME_WIDTH / 2.5 + window.GAME_WIDTH / 3,
+            y: window.GAME_HEIGHT / 6 + rectSize / 2,
             width: SEAWEED_SIZE,
-            height: canvas.height / 2,
+            height: window.GAME_HEIGHT / 2,
             color: "SeaGreen"
          },
          { // horizontal bar under rocket
             x: 0,
-            y: canvas.height / 2,
+            y: window.GAME_HEIGHT / 2,
             width: rectSize * 3.5,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
          },
          { // small vertical barrier attached to horizontal bar under rocket
             x: rectSize * 3.5,
-            y: canvas.height / 2,
+            y: window.GAME_HEIGHT / 2,
             width: SEAWEED_SIZE,
             height: rectSize * 2 + SEAWEED_SIZE,
             color: "SeaGreen"
          },
          { // middle vertical barrier
             x: ROCKET_SIZE * 2 + SEAWEED_SIZE + rectSize * 3,
-            y: canvas.height / 6 + rectSize / 2,
+            y: window.GAME_HEIGHT / 6 + rectSize / 2,
             width: SEAWEED_SIZE,
-            height: canvas.height / 3 - SEAWEED_SIZE,
+            height: window.GAME_HEIGHT / 3 - SEAWEED_SIZE,
             color: "SeaGreen"
          },
          { // bottom horizontal maze barrier
             x: rectSize * 2 + SEAWEED_SIZE,
-            y: canvas.height - SEAWEED_SIZE * 2 - rectSize * 2,
-            width: canvas.width / 1.3,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE * 2 - rectSize * 2,
+            width: window.GAME_WIDTH / 1.3,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
          },
          { // most middle horizontal maze barrier
             x: ROCKET_SIZE * 2 + SEAWEED_SIZE + rectSize * 3,
-            y: canvas.height / 2 - SEAWEED_SIZE,
-            width: canvas.width / 4,
+            y: window.GAME_HEIGHT / 2 - SEAWEED_SIZE,
+            width: window.GAME_WIDTH / 4,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
          },
@@ -224,14 +224,14 @@ const barriers =  [
          
          { // bottom part of rock
             x: 0,
-            y: canvas.height - SEAWEED_SIZE * 2,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE * 2,
             width: rectSize * 2,
             height: SEAWEED_SIZE,
             color: "SandyBrown"
          },
          { // top part of rock
             x: 0,
-            y: canvas.height - SEAWEED_SIZE * 2 - rectSize * 2,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE * 2 - rectSize * 2,
             width: rectSize * 2,
             height: SEAWEED_SIZE,
             color: "SandyBrown"
@@ -240,7 +240,7 @@ const barriers =  [
          { // vertical edge of rock
             /*
             x: rectSize * 2,
-            y: canvas.height - SEAWEED_SIZE * 2 - rectSize * 2,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE * 2 - rectSize * 2,
             width: SEAWEED_SIZE,
             height: rectSize * 2 + SEAWEED_SIZE,
             color: "SandyBrown"
@@ -252,23 +252,23 @@ const barriers =  [
     [ // screen 2
         { // bottom barrier
             x: 0,
-            y: canvas.height - SEAWEED_SIZE,
-            width: canvas.width,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE,
+            width: window.GAME_WIDTH,
             height: SEAWEED_SIZE,
             color: "aqua"
         },
         { // top barrier
             x: 0,
             y: 0,
-            width: canvas.width,
+            width: window.GAME_WIDTH,
             height: SEAWEED_SIZE,
             color: "Green"
         },
         { // right barrier
-            x: canvas.width - SEAWEED_SIZE,
+            x: window.GAME_WIDTH - SEAWEED_SIZE,
             y: 0,
             width: SEAWEED_SIZE,
-            height: canvas.height,
+            height: window.GAME_HEIGHT,
             color: "DarkBlue"
          },
          
@@ -276,43 +276,43 @@ const barriers =  [
             x: 0,
             y: 0,
             width: SEAWEED_SIZE,
-            height: canvas.height / 2,
+            height: window.GAME_HEIGHT / 2,
             color: "DarkBlue"
          },
          
          // maze components
          { // right vertical barrier
-            x: canvas.width - 4 * rectSize,
+            x: window.GAME_WIDTH - 4 * rectSize,
             y: 0,
             width: SEAWEED_SIZE,
-            height: canvas.height / 1.5,
+            height: window.GAME_HEIGHT / 1.5,
             color: "SeaGreen"
         },
         { // middle right vertical barrier
-            x: canvas.width / 1.5,
-            y: canvas.height / 2.5,
+            x: window.GAME_WIDTH / 1.5,
+            y: window.GAME_HEIGHT / 2.5,
             width: SEAWEED_SIZE,
-            height: canvas.height - canvas.height / 2.5,
+            height: window.GAME_HEIGHT - window.GAME_HEIGHT / 2.5,
             color: "SeaGreen"
         },
         { // middle left vertical barrier
-            x: canvas.width / 2.5,
+            x: window.GAME_WIDTH / 2.5,
             y: 0,
             width: SEAWEED_SIZE,
-            height: canvas.height / 1.5,
+            height: window.GAME_HEIGHT / 1.5,
             color: "SeaGreen"
         },
         { // left vertical barrier
-            x: canvas.width / 5,
-            y: canvas.height / 2.5,
+            x: window.GAME_WIDTH / 5,
+            y: window.GAME_HEIGHT / 2.5,
             width: SEAWEED_SIZE,
-            height: canvas.height - canvas.height / 2.5,
+            height: window.GAME_HEIGHT - window.GAME_HEIGHT / 2.5,
             color: "SeaGreen"
         },
         { // right-most horizontal barrier
-            x: canvas.width / 1.8,
-            y: canvas.height / 2.5,
-            width: canvas.width / 8,
+            x: window.GAME_WIDTH / 1.8,
+            y: window.GAME_HEIGHT / 2.5,
+            width: window.GAME_WIDTH / 8,
             height: SEAWEED_SIZE,
             color: "SeaGreen"
         },
@@ -323,20 +323,20 @@ const barriers =  [
         /*
         { // left-most water
             x: SEAWEED_SIZE,
-            y: canvas.height / 2.5,
+            y: window.GAME_HEIGHT / 2.5,
             width: PUDDLE_SIZE * 4.4,
             height: PUDDLE_SIZE,
             color: "DarkBlue"
         },
         { // middle water
-            x: canvas.width / 5 + SEAWEED_SIZE + 1,
-            y: canvas.height / 2.5,
+            x: window.GAME_WIDTH / 5 + SEAWEED_SIZE + 1,
+            y: window.GAME_HEIGHT / 2.5,
             width: PUDDLE_SIZE * 4.4,
             height: PUDDLE_SIZE,
             color: "DarkBlue"
         },
         { // right-most water
-            x: canvas.width / 1.7,
+            x: window.GAME_WIDTH / 1.7,
             y: SEAWEED_SIZE,
             width: PUDDLE_SIZE,
             height: PUDDLE_SIZE * 4.4 - 1,
@@ -349,30 +349,30 @@ const barriers =  [
     [ // screen 3
         { // bottom barrier
             x: 0,
-            y: canvas.height - SEAWEED_SIZE,
-            width: canvas.width,
+            y: window.GAME_HEIGHT - SEAWEED_SIZE,
+            width: window.GAME_WIDTH,
             height: SEAWEED_SIZE,
             color: "Aqua"
         },
         { // top barrier
             x: 0,
             y: 0,
-            width: canvas.width,
+            width: window.GAME_WIDTH,
             height: SEAWEED_SIZE,
             color: "Green"
         },
         { // right barrier
-            x: canvas.width - SEAWEED_SIZE,
+            x: window.GAME_WIDTH - SEAWEED_SIZE,
             y: 0,
             width: SEAWEED_SIZE,
-            height: canvas.height,
+            height: window.GAME_HEIGHT,
             color: "DarkBlue"
          },
          { // left barrier
             x: 0,
             y: 0,
             width: SEAWEED_SIZE,
-            height: canvas.height / 2,
+            height: window.GAME_HEIGHT / 2,
             color: "DarkBlue"
          },
 
@@ -380,48 +380,48 @@ const barriers =  [
          // deep waters
          { // left deep water
             
-            x: canvas.width / 6,
+            x: window.GAME_WIDTH / 6,
             y: SEAWEED_SIZE,
             width: PUDDLE_SIZE,
-            height: canvas.height - SEAWEED_SIZE * 2,
+            height: window.GAME_HEIGHT - SEAWEED_SIZE * 2,
             color: "DarkBlue"
             
          },
          { // middle deep water
             
-            x: canvas.width / 2.5,
+            x: window.GAME_WIDTH / 2.5,
             y: SEAWEED_SIZE,
             width: PUDDLE_SIZE,
-            height: canvas.height - SEAWEED_SIZE * 2,
+            height: window.GAME_HEIGHT - SEAWEED_SIZE * 2,
             color: "DarkBlue"
             
          },
          { // right deep water
             
-            x: canvas.width - canvas.width / 3.5,
+            x: window.GAME_WIDTH - window.GAME_WIDTH / 3.5,
             y: SEAWEED_SIZE,
             width: PUDDLE_SIZE,
-            height: canvas.height - SEAWEED_SIZE * 2,
+            height: window.GAME_HEIGHT - SEAWEED_SIZE * 2,
             color: "DarkBlue"
             
          },
          // rock to explode
          { // upper rock
-            x: canvas.width / 2.5 + SEAWEED_SIZE,
+            x: window.GAME_WIDTH / 2.5 + SEAWEED_SIZE,
             y: PUSH_ROCK_SIZE * 2,
             width: PUSH_ROCK_SIZE * 2,
             height: PUSH_ROCK_SIZE / 2,
             color: "SandyBrown"
          },
          { // vertical rock
-            x: canvas.width / 2.5 + SEAWEED_SIZE + PUSH_ROCK_SIZE * 2,
+            x: window.GAME_WIDTH / 2.5 + SEAWEED_SIZE + PUSH_ROCK_SIZE * 2,
             y: PUSH_ROCK_SIZE * 2,
             width: PUSH_ROCK_SIZE / 2,
             height: PUSH_ROCK_SIZE * 2.5,
             color: "SandyBrown"
          },
          { // lower rock
-            x: canvas.width / 2.5 + SEAWEED_SIZE,
+            x: window.GAME_WIDTH / 2.5 + SEAWEED_SIZE,
             y: PUSH_ROCK_SIZE * 4,
             width: PUSH_ROCK_SIZE * 2,
             height: PUSH_ROCK_SIZE / 2,
@@ -440,15 +440,15 @@ const jumpPuddles = [
     [], // screen 0, no jump puddles
     [ // screen 1
         { // left puddle, swaps with [1][1]
-            x: rectSize * 4 + canvas.width / 2,
-            y: canvas.height / 2 + rectSize,
+            x: rectSize * 4 + window.GAME_WIDTH / 2,
+            y: window.GAME_HEIGHT / 2 + rectSize,
             width: PUDDLE_SIZE,
             height: PUDDLE_SIZE,
             color: "orange"
         },
         { // right puddle, swaps with [1][0]
-            x: canvas.width / 1.2 - SEAWEED_SIZE * 2 + 5,
-            y: canvas.height - rectSize * 4 - SEAWEED_SIZE / 2 - 5,
+            x: window.GAME_WIDTH / 1.2 - SEAWEED_SIZE * 2 + 5,
+            y: window.GAME_HEIGHT - rectSize * 4 - SEAWEED_SIZE / 2 - 5,
             width: PUDDLE_SIZE,
             height: PUDDLE_SIZE,
             color: "orange"
@@ -456,15 +456,15 @@ const jumpPuddles = [
     ],
     [ // screen 2
         { // top right puddle, swaps with [2][1]
-            x: canvas.width - rectSize * 2 - SEAWEED_SIZE,
+            x: window.GAME_WIDTH - rectSize * 2 - SEAWEED_SIZE,
             y: rectSize,
             width: PUDDLE_SIZE,
             height: PUDDLE_SIZE,
             color: "orange"
         },
         { // bottom right puddle, swaps with [2][0]
-            x: canvas.width - rectSize * 6,
-            y: canvas.height - rectSize * 2,
+            x: window.GAME_WIDTH - rectSize * 6,
+            y: window.GAME_HEIGHT - rectSize * 2,
             width: PUDDLE_SIZE,
             height: PUDDLE_SIZE,
             color: "orange"
@@ -472,15 +472,15 @@ const jumpPuddles = [
     ],
     [ // screen 3
         { // right puddle, swaps with [3][1]
-            x: canvas.width - rectSize * 2,
-            y: canvas.height - rectSize * 2,
+            x: window.GAME_WIDTH - rectSize * 2,
+            y: window.GAME_HEIGHT - rectSize * 2,
             width: PUDDLE_SIZE,
             height: PUDDLE_SIZE,
             color: "MediumPurple"
         },
         { // left puddle, swaps with [3][0]
-            x: canvas.width / 2,
-            y: canvas.height - rectSize * 2,
+            x: window.GAME_WIDTH / 2,
+            y: window.GAME_HEIGHT - rectSize * 2,
             width: PUDDLE_SIZE,
             height: PUDDLE_SIZE,
             color: "MediumPurple"
@@ -497,8 +497,8 @@ function createInteractables1(canvas){
 const interactableItems = [
     [ // screen 0
         { // bubble
-            x: canvas.width / 6,
-            y: canvas.height / 2 - PUDDLE_SIZE * 2,
+            x: window.GAME_WIDTH / 6,
+            y: window.GAME_HEIGHT / 2 - PUDDLE_SIZE * 2,
             width: BUBBLE_SIZE,
             height: BUBBLE_SIZE,
             color: "aqua",
@@ -519,7 +519,7 @@ const interactableItems = [
     ],
     [ // screen 2
         { // right pushable rock
-            x: canvas.width / 1.5,
+            x: window.GAME_WIDTH / 1.5,
             y: rectSize * 2,
             width: PUSH_ROCK_SIZE,
             height: PUSH_ROCK_SIZE,
@@ -528,8 +528,8 @@ const interactableItems = [
             activated: false
         },
         { // middle pushable rock
-            x: canvas.width / 5 + PUSH_ROCK_SIZE * 3,
-            y: canvas.height / 2,
+            x: window.GAME_WIDTH / 5 + PUSH_ROCK_SIZE * 3,
+            y: window.GAME_HEIGHT / 2,
             width: PUSH_ROCK_SIZE,
             height: PUSH_ROCK_SIZE,
             color: "Silver",
@@ -537,8 +537,8 @@ const interactableItems = [
             activated: false
         },
         { // left pushable rock
-            x: canvas.width / 6 - PUSH_ROCK_SIZE,
-            y: canvas.height / 3 - PUSH_ROCK_SIZE,
+            x: window.GAME_WIDTH / 6 - PUSH_ROCK_SIZE,
+            y: window.GAME_HEIGHT / 3 - PUSH_ROCK_SIZE,
             width: PUSH_ROCK_SIZE,
             height: PUSH_ROCK_SIZE,
             color: "Silver",
@@ -548,7 +548,7 @@ const interactableItems = [
     ],
     [ // screen 3
         { // pushable rock
-            x: canvas.width / 2.2,
+            x: window.GAME_WIDTH / 2.2,
             y: PUSH_ROCK_SIZE * 2.8,
             width: PUSH_ROCK_SIZE,
             height: PUSH_ROCK_SIZE,
@@ -557,8 +557,8 @@ const interactableItems = [
             activated: false
         },
         { // left bubble
-            x: canvas.width / 4.5,
-            y: canvas.height / 2,
+            x: window.GAME_WIDTH / 4.5,
+            y: window.GAME_HEIGHT / 2,
             width: BUBBLE_SIZE,
             height: BUBBLE_SIZE,
             color: "PaleTurqoise",
@@ -566,8 +566,8 @@ const interactableItems = [
             activated: false
         },
         { // right bubble
-            x: canvas.width - canvas.width / 4.5,
-            y: canvas.height / 1.5,
+            x: window.GAME_WIDTH - window.GAME_WIDTH / 4.5,
+            y: window.GAME_HEIGHT / 1.5,
             width: BUBBLE_SIZE,
             height: BUBBLE_SIZE,
             color: "PaleTurqoise",
@@ -575,7 +575,7 @@ const interactableItems = [
             activated: false
         },
         { // rocket
-            x: canvas.width - canvas.width / 5,
+            x: window.GAME_WIDTH - window.GAME_WIDTH / 5,
             y: rectSize,
             width: ROCKET_SIZE,
             height: ROCKET_SIZE,
@@ -593,23 +593,23 @@ function populateSaves1(canvas){
     const lvl1Saves = [
         {
             screen: 0,
-            x: canvas.width - 100,
-            y: canvas.height / 2
+            x: window.GAME_WIDTH - 100,
+            y: window.GAME_HEIGHT / 2
         },
         {
             screen: 1,
-            x: canvas.width - 100,
-            y: canvas.height / 2
+            x: window.GAME_WIDTH - 100,
+            y: window.GAME_HEIGHT / 2
         },
         {
             screen: 2,
-            x: canvas.width - 100,
-            y: canvas.height / 2
+            x: window.GAME_WIDTH - 100,
+            y: window.GAME_HEIGHT / 2
         },
         {
             screen: 3,
-            x: canvas.width - 100,
-            y: canvas.height / 2
+            x: window.GAME_WIDTH - 100,
+            y: window.GAME_HEIGHT / 2
         }
     ]
     return lvl1Saves;
@@ -626,24 +626,24 @@ const level1spawn = [
        
             {
                 screen: 0,
-                x: 1308 - 100,
-                y: 648 / 2
+                x: window.GAME_WIDTH - 100,
+                y: window.GAME_HEIGHT / 2
             },
             {
                 screen: 1,
-                 x: window.innerWidth - 100,
-                y: window.innerHeight / 2
+                x: window.GAME_WIDTH - 100,
+                y: window.GAME_HEIGHT / 2
                
             },
             {
                 screen: 2,
-                 x: window.innerWidth - 100,
-                y: window.innerHeight / 2
+                x: window.GAME_WIDTH - 100,
+                y: window.GAME_HEIGHT / 2
             },
             {
                 screen: 3,
-                x: window.innerWidth - 100,
-                y: window.innerHeight / 2
+                x: window.GAME_WIDTH - 100,
+                y: window.GAME_HEIGHT / 2
             }
        
    
@@ -655,14 +655,14 @@ function createEnemies1(canvas) {
     return [
         [ // Screen 0
             {
-                x: canvas.width / 2,
-                y: canvas.height / 2 - 25,
+                x: window.GAME_WIDTH / 2,
+                y: window.GAME_HEIGHT / 2 - 25,
                 width: 70,
                 height: 70,
                 speed: 100,
                 direction: 1,
-                minX: canvas.width / 2 - 100,
-                maxX: canvas.width / 2 + 100
+                minX: window.GAME_WIDTH / 2 - 100,
+                maxX: window.GAME_WIDTH / 2 + 100
             }
         ],
         [], // Screen 1
@@ -677,8 +677,8 @@ function createWaterCurrents(canvas) {
     return [
         [ // Screen 0
             {
-                x: canvas.width * 0.55,
-                y: canvas.height * 0.65,
+                x: window.GAME_WIDTH * 0.55,
+                y: window.GAME_HEIGHT * 0.65,
                 width: 160,
                 height: 90,
                 type: "strong",
