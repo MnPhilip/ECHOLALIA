@@ -1021,12 +1021,12 @@ function renderLevel(level){
      enemies = [[], [], [], []];
      waterCurrents = [[], [], [], []];
     if (level == 1){
-        barriers = createBarrier5(lvlCanvas);
-        interactableItems = createInteractables5(lvlCanvas);
-        jumpPuddles = createJumpPuddle5(lvlCanvas);
-        respawnAnchors = populateSaves5(lvlCanvas);
-        enemies = createEnemies5(lvlCanvas);
-        waterCurrents = createWaterCurrents5(lvlCanvas);
+        barriers = createBarrier1(lvlCanvas);
+        interactableItems = createInteractables1(lvlCanvas);
+        jumpPuddles = createJumpPuddle1(lvlCanvas);
+        respawnAnchors = populateSaves1(lvlCanvas);
+        enemies = createEnemies1(lvlCanvas);
+        waterCurrents = createWaterCurrents1(lvlCanvas);
     }
     else if (level == 2){
         barriers = createBarrier2(lvlCanvas);
@@ -1050,7 +1050,9 @@ function renderLevel(level){
         barriers = createBarrier5(lvlCanvas);
         interactableItems = createInteractables5(lvlCanvas);
         jumpPuddles = createJumpPuddle5(lvlCanvas);
-        respawnAnchors = populateSaves5(lvlCanvas);
+        respawnAnchors = populateSaves1(lvlCanvas);
+        enemies = createEnemies1(lvlCanvas);
+        waterCurrents = createWaterCurrents1(lvlCanvas);
     }
     else {alert("ERROR: LEVEL NOT FOUND")}
     //reRender();
