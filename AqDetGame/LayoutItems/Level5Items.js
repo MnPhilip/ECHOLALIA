@@ -1,7 +1,7 @@
 /* Layout for Level 5 items */
 function createBarrier5(canvas) {
     const barriers = [
-        /*[ //screen 0 
+        [ //screen 0 
             { //bottom barrier (deep water)
                 x: 0,
                 y: canvas.height - SEAWEED_SIZE,
@@ -383,7 +383,7 @@ function createBarrier5(canvas) {
                 color: "black"
             }
 
-        ],*/
+        ],
         [ //screen 2
             { // top barrier (seaweed)
                 x: 0,
@@ -533,7 +533,7 @@ function createBarrier5(canvas) {
 function createJumpPuddle5(canvas) {
     // Enter here
     const jumpPuddles = [
-        /*[ //Screen 0
+        [ //Screen 0
             {
                 x: canvas.width * 0.3,
                 y: canvas.height * 0.05,
@@ -716,7 +716,7 @@ function createJumpPuddle5(canvas) {
                 id: "O1", //Orange 1
                 partnerId: "Y4" //Yellow 4
             }
-        ],// Screen 1*/
+        ],// Screen 1
         [
             {
                 x: canvas.width * 0.6,
@@ -762,7 +762,7 @@ function createJumpPuddle5(canvas) {
 
 function createWaterCurrents5(canvas) {
     const waterCurrents = [
-        /*[ //screen 0
+        [ //screen 0
             {//current 1 - top
                 x: canvas.width * 0.5,
                 y: canvas.height * 0.23,
@@ -797,7 +797,7 @@ function createWaterCurrents5(canvas) {
             }
         ],
         [ //Screen 1
-        ],*/
+        ],
         [] //none
     ];
     return waterCurrents;
@@ -805,7 +805,7 @@ function createWaterCurrents5(canvas) {
 
 function createInteractables5(canvas) {
     const interactableItems = [
-       /* [ //screen 0
+        [ //screen 0
             { //Progression Flare
                 x: canvas.width * 0.45,
                 y: 75,
@@ -844,7 +844,7 @@ function createInteractables5(canvas) {
                 type: signalFlare,
                 activated: false
             }
-        ],*/
+        ],
         [//screen 2
             { // Push block 1
                 x: canvas.width * 0.85,
@@ -889,7 +889,7 @@ function createInteractables5(canvas) {
 
 function createEnemies5(canvas) {
     const enemies = [
-       /* [ //screen 0
+        [ //screen 0
             { //Enemy numubers based on how the player first interacts with them
                 // (ex first enemy in level the player reaches is #1)
                 //enemy 1
@@ -1096,7 +1096,7 @@ function createEnemies5(canvas) {
                 color: "purple"
             }
         ],
-        [],*/
+        [],
         [ //screen 2
             { 
                 x: canvas.width * 0.4,
@@ -1147,7 +1147,7 @@ function createEnemies5(canvas) {
 
 function populateSaves5(canvas){
     const lvlSaves = [
-        /*{
+        {
             screen: 0,
             x: canvas.innerWidth * 0.9,
             y: canvas.innerHeight * 0.2
@@ -1156,7 +1156,7 @@ function populateSaves5(canvas){
             screen: 1,
             x: canvas.innerWidth * 0.9,
             y: canvas.innerHeight * 0.9
-        },*/
+        },
         {
             screen: 2,
             x: canvas.innerWidth * 0.85,
