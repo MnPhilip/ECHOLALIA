@@ -4,77 +4,77 @@ function createBarrier3(canvas) {
         [ //screen 0 
             { //bottom barrier (deep water)
                 x: 0,
-                y: canvas.height - SEAWEED_SIZE,
-                width: canvas.width,
+                y: window.GAME_HEIGHT - SEAWEED_SIZE,
+                width: window.GAME_WIDTH,
                 height: SEAWEED_SIZE,
                 color: "DarkBlue"
             },
             { //top barrier (seaweed)
                 x: 0,
                 y: 0,
-                width: canvas.width,
+                width: window.GAME_WIDTH,
                 height: SEAWEED_SIZE,
                 color: "SeaGreen"
             },
             { //right barrier (seaweed)
-                x: canvas.width - SEAWEED_SIZE,
+                x: window.GAME_WIDTH - SEAWEED_SIZE,
                 y: 0,
                 width: SEAWEED_SIZE,
-                height: canvas.height,
+                height: window.GAME_HEIGHT,
                 color: "SeaGreen"
             },
             { // left barrier (seaweed)
                 x: 0,
                 y: 0,
                 width: SEAWEED_SIZE,
-                height: canvas.height - 250,
+                height: window.GAME_HEIGHT - 250,
                 color: "SeaGreen"
             },
             { // deep water (player crosses over)
                 x: SEAWEED_SIZE,
-                y: canvas.height - 475,
+                y: window.GAME_HEIGHT - 475,
                 width: 625,
                 height: 200,
                 color: "DarkBlue"
             },
             { // rock blocks (furthest right)
-                x: canvas.width - 300,
-                y: canvas.height - 575,
+                x: window.GAME_WIDTH - 300,
+                y: window.GAME_HEIGHT - 575,
                 width: SEAWEED_SIZE * 2,
-                height: canvas.height / 1.35 + 5,
+                height: 575,
                 color: "SlateGrey"
             },
             { //rock block (2nd from right)
-                x: canvas.width - 550,
-                y: canvas.height - 682,
+                x: window.GAME_WIDTH - 550,
+                y: window.GAME_HEIGHT - 682,
                 width: SEAWEED_SIZE * 2,
-                height: canvas.height / 1.45,
+                height: window.GAME_HEIGHT / 1.45,
                 color: "SlateGrey"
             },
             { //rock block (3rd from right)
-                x: canvas.width - 800,
-                y: canvas.height - 575,
+                x: window.GAME_WIDTH - 800,
+                y: window.GAME_HEIGHT - 575,
                 width: SEAWEED_SIZE * 2,
-                height: canvas.height / 1.35 + 5,
+                height: 575,
                 color: "SlateGrey"
             },
             { // rock block (top left)
                 x: SEAWEED_SIZE,
-                y: canvas.height - 500,
+                y: window.GAME_HEIGHT - 500,
                 width: SEAWEED_SIZE * 10,
                 height: SEAWEED_SIZE,
                 color: "SlateGrey"
             },
             { //rock block (middle left)
                 x: SEAWEED_SIZE + 200,
-                y: canvas.height - 275,
+                y: window.GAME_HEIGHT - 275,
                 width: SEAWEED_SIZE * 10.5,
                 height: SEAWEED_SIZE,
                 color: "SlateGrey"
             },
             { // seaweed barrier (bottom left)
                 x: SEAWEED_SIZE,
-                y: canvas.height - 100,
+                y: window.GAME_HEIGHT - 100,
                 width: 550,
                 height: 50,
                 color: "SeaGreen"
@@ -84,14 +84,14 @@ function createBarrier3(canvas) {
             { //top barrier (seaweed)
                 x: 0,
                 y: 0,
-                width: canvas.width,
+                width: window.GAME_WIDTH,
                 height: SEAWEED_SIZE,
                 color: "SeaGreen"
             },
             { //bottom barrier (rock)
                 x: 0,
-                y: canvas.height - SEAWEED_SIZE,
-                width: canvas.width,
+                y: window.GAME_HEIGHT - SEAWEED_SIZE,
+                width: window.GAME_WIDTH,
                 height: SEAWEED_SIZE,
                 color: "SlateGrey"
             },
@@ -99,77 +99,77 @@ function createBarrier3(canvas) {
                 x: 0,
                 y: 0,
                 width: SEAWEED_SIZE,
-                height: canvas.height - 200,
+                height: window.GAME_HEIGHT - 200,
                 color: "SeaGreen"
             },
             { //right barrier (seaweed)
-                x: canvas.width - SEAWEED_SIZE,
+                x: window.GAME_WIDTH - SEAWEED_SIZE,
                 y: 0,
                 width: SEAWEED_SIZE,
-                height: canvas.height,
+                height: window.GAME_HEIGHT,
                 color: "SeaGreen"
             },
             { //middle rock (for B -> C puddle)
-                x: canvas.width - 1250,
-                y: canvas.height - 300,
+                x: window.GAME_WIDTH - 1250,
+                y: window.GAME_HEIGHT - 300,
                 width: 1210,
                 height: SEAWEED_SIZE,
                 color: "SlateGrey"
 
             },
             { //left rock (blocking main area from end of screen)
-                x: canvas.width - 1250,
-                y: canvas.height - 680,
+                x: window.GAME_WIDTH - 1250,
+                y: window.GAME_HEIGHT - 680,
                 width: SEAWEED_SIZE,
                 height: 650,
                 color: "SlateGrey"
 
             },
             { // rock block (middle in the B -> C section)
-                x: canvas.width - 700,
-                y: canvas.height - 180,
+                x: window.GAME_WIDTH - 700,
+                y: window.GAME_HEIGHT - 180,
                 width: 50,
                 height: 50,
                 color: "SlateGrey"
             },
             { // rock block (bottom of A -> B section) 
-                x: canvas.width - 1210,
-                y: canvas.height - 480,
+                x: window.GAME_WIDTH - 1210,
+                y: window.GAME_HEIGHT - 480,
                 width: 550,
                 height: SEAWEED_SIZE,
                 color: "SlateGrey"
             },
             { // rock block (right side of A -> B section) 
-                x: canvas.width - 700,
-                y: canvas.height - 680,
+                x: window.GAME_WIDTH - 700,
+                y: window.GAME_HEIGHT - 680,
                 width: SEAWEED_SIZE,
                 height: 240,
                 color: "SlateGrey"
             },
             { // deep water block (right barrier for A puddle) 
-                x: canvas.width - 400,
-                y: canvas.height - 680,
+                x: window.GAME_WIDTH - 400,
+                y: window.GAME_HEIGHT - 680,
                 width: SEAWEED_SIZE,
                 height: 240,
                 color: "DarkBlue"
             },
             { // Deep water block (bottom side of A puddle) 
-                x: canvas.width - 660,
-                y: canvas.height - 480,
+                x: window.GAME_WIDTH - 660,
+                y: window.GAME_HEIGHT - 480,
                 width: 265,
                 height: SEAWEED_SIZE,
                 color: "DarkBlue"
             },
             { // Deep water block (end of level push block)
-                x: canvas.width - 1380,
-                y: canvas.height - 430,
+                x: window.GAME_WIDTH - 1380,
+                y: window.GAME_HEIGHT - 430,
                 width: 100,
                 height: 100,
                 color: "DarkBlue"
             },
             { // Deep water block (for push block in A -> B section)
-                x: canvas.width - 800,
-                y: canvas.height - 550,
+                x: window.GAME_WIDTH - 800,
+                y: window.GAME_HEIGHT - 550,
                 width: PUSH_ROCK_SIZE,
                 height: PUSH_ROCK_SIZE,
                 color: "DarkBlue"
@@ -180,97 +180,97 @@ function createBarrier3(canvas) {
             { // top barrier (seaweed)
                 x: 0,
                 y: 0,
-                width: canvas.width,
+                width: window.GAME_WIDTH,
                 height: SEAWEED_SIZE,
                 color: "SeaGreen"
             },
             { // bottom barrier (deep water)
                 x: 0,
-                y: canvas.height - SEAWEED_SIZE,
-                width: canvas.width,
+                y: window.GAME_HEIGHT - SEAWEED_SIZE,
+                width: window.GAME_WIDTH,
                 height: SEAWEED_SIZE,
                 color: "DarkBlue"
             },
             { // left barrier (seaweed)
                 x: 0,
-                y: canvas.height - 550,
+                y: window.GAME_HEIGHT - 550,
                 width: SEAWEED_SIZE,
-                height: canvas.height,
+                height: 550,
                 color: "SeaGreen"
             },
             { // right barrier (seaweed)
-                x: canvas.width - SEAWEED_SIZE,
+                x: window.GAME_WIDTH - SEAWEED_SIZE,
                 y: 0,
                 width: SEAWEED_SIZE,
-                height: canvas.height,
+                height: window.GAME_HEIGHT,
                 color: "SlateGrey"
             },
             { // rock block (left from spawn point)
-                x: canvas.width - 400,
-                y: canvas.height - 680,
+                x: window.GAME_WIDTH - 400,
+                y: window.GAME_HEIGHT - 680,
                 width: SEAWEED_SIZE * 2,
                 height: 300,
                 color: "SlateGrey"
             },
             { // seaweed block (top of puddle B)
-                x: canvas.width - 340,
-                y: canvas.height - 230,
+                x: window.GAME_WIDTH - 340,
+                y: window.GAME_HEIGHT - 230,
                 width: 300,
                 height: SEAWEED_SIZE,
                 color: "SeaGreen"
             },
             { // seaweed block (top of puddle B)
-                x: canvas.width - 340,
-                y: canvas.height - 230,
+                x: window.GAME_WIDTH - 340,
+                y: window.GAME_HEIGHT - 230,
                 width: SEAWEED_SIZE,
                 height: 100,
                 color: "SeaGreen"
             },
             { // rock block (top main block to exit)
-                x: canvas.width - 1150,
-                y: canvas.height - 680,
+                x: window.GAME_WIDTH - 1150,
+                y: window.GAME_HEIGHT - 680,
                 width: SEAWEED_SIZE,
                 height: 400,
                 color: "SlateGrey"
             },
             { // rock block (destoryable block to exit) 
-                x: canvas.width - 1150,
-                y: canvas.height - 275,
+                x: window.GAME_WIDTH - 1150,
+                y: window.GAME_HEIGHT - 275,
                 width: SEAWEED_SIZE,
                 height: 50,
                 color: "SlateGrey"
             },
             { // rock block (bottom main block to exit) 
-                x: canvas.width - 1150,
-                y: canvas.height - 220,
+                x: window.GAME_WIDTH - 1150,
+                y: window.GAME_HEIGHT - 220,
                 width: SEAWEED_SIZE,
                 height: 180,
                 color: "SlateGrey"
             },
             { // seaweed block (to the right of rocket A)
-                x: canvas.width - 850,
-                y: canvas.height - 220,
+                x: window.GAME_WIDTH - 850,
+                y: window.GAME_HEIGHT - 220,
                 width: SEAWEED_SIZE,
                 height: 180,
                 color: "SeaGreen"
             },
             { // deep water block (middle of main area)
-                x: canvas.width - 1110,
-                y: canvas.height - 420,
+                x: window.GAME_WIDTH - 1110,
+                y: window.GAME_HEIGHT - 420,
                 width: 710,
                 height: 100,
                 color: "DarkBlue"
             },
             { // rock block(bottom of rocket A)
-                x: canvas.width - 1110,
-                y: canvas.height - 550,
+                x: window.GAME_WIDTH - 1110,
+                y: window.GAME_HEIGHT - 550,
                 width: 300,
                 height: SEAWEED_SIZE,
                 color: "SlateGrey"
             },
             { // rock block (right of rocket A)
-                x: canvas.width - 810,
-                y: canvas.height - 680,
+                x: window.GAME_WIDTH - 810,
+                y: window.GAME_HEIGHT - 680,
                 width: SEAWEED_SIZE,
                 height: 170,
                 color: "SlateGrey"
@@ -286,8 +286,8 @@ function createJumpPuddle3(canvas) {
         [], //screen 0 (none)
         [ // screen 1
             { // puddle C2 (end of level portal)
-                x: canvas.width - 1350,
-                y: canvas.height - 650,
+                x: window.GAME_WIDTH - 1350,
+                y: window.GAME_HEIGHT - 650,
                 width: PUDDLE_SIZE,
                 height: PUDDLE_SIZE,
                 color: "orange",
@@ -295,8 +295,8 @@ function createJumpPuddle3(canvas) {
                 partnerId: "C1"
             },
             { // puddle C1 (from B -> C section)
-                x: canvas.width - 1150,
-                y: canvas.height - 180,
+                x: window.GAME_WIDTH - 1150,
+                y: window.GAME_HEIGHT - 180,
                 width: PUDDLE_SIZE,
                 height: PUDDLE_SIZE,
                 color: "orange",
@@ -304,8 +304,8 @@ function createJumpPuddle3(canvas) {
                 partnerId: "C2"
             },
             { // puddle B2 (start of B -> C section)
-                x: canvas.width - 150,
-                y: canvas.height - 180,
+                x: window.GAME_WIDTH - 150,
+                y: window.GAME_HEIGHT - 180,
                 width: PUDDLE_SIZE,
                 height: PUDDLE_SIZE,
                 color: "orange",
@@ -313,8 +313,8 @@ function createJumpPuddle3(canvas) {
                 partnerId: "B1"
             },
             { // puddle B1 (end of A -> B section)
-                x: canvas.width - 1175,
-                y: canvas.height - 550,
+                x: window.GAME_WIDTH - 1175,
+                y: window.GAME_HEIGHT - 550,
                 width: PUDDLE_SIZE,
                 height: PUDDLE_SIZE,
                 color: "orange",
@@ -322,8 +322,8 @@ function createJumpPuddle3(canvas) {
                 partnerId: "B2"
             },
             { // puddle A2 (start of A -> B section)
-                x: canvas.width - 1175,
-                y: canvas.height - 675,
+                x: window.GAME_WIDTH - 1175,
+                y: window.GAME_HEIGHT - 675,
                 width: PUDDLE_SIZE,
                 height: PUDDLE_SIZE,
                 color: "orange",
@@ -331,8 +331,8 @@ function createJumpPuddle3(canvas) {
                 partnerId: "A1"
             },
             { // puddle A1 (deep water A puddle section)
-                x: canvas.width - 575,
-                y: canvas.height - 625,
+                x: window.GAME_WIDTH - 575,
+                y: window.GAME_HEIGHT - 625,
                 width: PUDDLE_SIZE,
                 height: PUDDLE_SIZE,
                 color: "orange",
@@ -343,8 +343,8 @@ function createJumpPuddle3(canvas) {
         ],
         [ //screen 2
             { // puddle A1 ( bottom right)
-                x: canvas.width - 175,
-                y: canvas.height - 175,
+                x: window.GAME_WIDTH - 175,
+                y: window.GAME_HEIGHT - 175,
                 width: PUDDLE_SIZE,
                 height: PUDDLE_SIZE,
                 color: "orange",
@@ -352,8 +352,8 @@ function createJumpPuddle3(canvas) {
                 partnerId: "A2"
             },
             { // puddle A2 (middle)
-                x: canvas.width - 1075,
-                y: canvas.height - 490,
+                x: window.GAME_WIDTH - 1075,
+                y: window.GAME_HEIGHT - 490,
                 width: PUDDLE_SIZE,
                 height: PUDDLE_SIZE,
                 color: "orange",
@@ -361,8 +361,8 @@ function createJumpPuddle3(canvas) {
                 partnerId: "A1"
             },
             { // puddle B1 (above evil enemies)
-                x: canvas.width - 600,
-                y: canvas.height - 675,
+                x: window.GAME_WIDTH - 600,
+                y: window.GAME_HEIGHT - 675,
                 width: PUDDLE_SIZE,
                 height: PUDDLE_SIZE,
                 color: "orange",
@@ -370,8 +370,8 @@ function createJumpPuddle3(canvas) {
                 partnerId: "B2"
             },
             { // puddle B2 (next to rocket B)
-                x: canvas.width - 1000,
-                y: canvas.height - 675,
+                x: window.GAME_WIDTH - 1000,
+                y: window.GAME_HEIGHT - 675,
                 width: PUDDLE_SIZE,
                 height: PUDDLE_SIZE,
                 color: "orange",
@@ -388,27 +388,27 @@ function createWaterCurrents3(canvas) {
     const waterCurrents = [
         [ //screen 0
             {//current 1 (furthest right)
-                x: canvas.width - 475,
-                y: canvas.height - 680,
+                x: window.GAME_WIDTH - 475,
+                y: window.GAME_HEIGHT - 680,
                 width: 175,
-                height: canvas.height - 80,
+                height: 680,
                 color: "LightBlue",
                 CURRENT_TYPE: "strong",
             },
             { //current 2 (middle)
-                x: canvas.width - 725,
-                y: canvas.height - 680,
+                x: window.GAME_WIDTH - 725,
+                y: window.GAME_HEIGHT - 680,
                 width: 175,
-                height: canvas.height - 80,
+                height: 680,
                 color: "LightBlue",
                 CURRENT_TYPE: "strong",
             }
         ],
         [
             { // current 1 (bottom middle)
-                x: canvas.width - 1200,
-                y: canvas.height - 250,
-                width: canvas.width - 300,
+                x: window.GAME_WIDTH - 1200,
+                y: window.GAME_HEIGHT - 250,
+                width: 1200 - SEAWEED_SIZE,
                 height: 200,
                 color: "LightBlue",
                 CURRENT_TYPE: "strong",
@@ -434,8 +434,8 @@ function createInteractables3(canvas) {
         ],
         [ //screen 1
             { //bubble
-                x: canvas.width - 1100,
-                y: canvas.height - 400,
+                x: window.GAME_WIDTH - 1100,
+                y: window.GAME_HEIGHT - 400,
                 width: BUBBLE_SIZE,
                 height: BUBBLE_SIZE,
                 color: "aqua",
@@ -443,8 +443,8 @@ function createInteractables3(canvas) {
                 activated: false
             },
             { // push block (end of level push block)
-                x: canvas.width - 1350,
-                y: canvas.height - 480,
+                x: window.GAME_WIDTH - 1350,
+                y: window.GAME_HEIGHT - 480,
                 width: PUSH_ROCK_SIZE,
                 height: PUSH_ROCK_SIZE,
                 color: "Silver",
@@ -452,8 +452,8 @@ function createInteractables3(canvas) {
                 activated: false
             },
             { // push block (for push block in A -> B section)
-                x: canvas.width - 800,
-                y: canvas.height - 600,
+                x: window.GAME_WIDTH - 800,
+                y: window.GAME_HEIGHT - 600,
                 width: PUSH_ROCK_SIZE,
                 height: PUSH_ROCK_SIZE,
                 color: "Silver",
@@ -463,8 +463,8 @@ function createInteractables3(canvas) {
         ],
         [//screen 2
             { // rocket A
-                x: canvas.width - 1000,
-                y: canvas.height - 125,
+                x: window.GAME_WIDTH - 1000,
+                y: window.GAME_HEIGHT - 125,
                 width: rectSize,
                 height: rectSize,
                 color: "red",
@@ -472,8 +472,8 @@ function createInteractables3(canvas) {
                 activated: false
             },
             { // rocket B
-                x: canvas.width - 950,
-                y: canvas.height - 615,
+                x: window.GAME_WIDTH - 950,
+                y: window.GAME_HEIGHT - 615,
                 width: rectSize,
                 height: rectSize,
                 color: "red",
@@ -619,22 +619,22 @@ function createEnemies3(canvas) {
                 color: "purple"
             },
             { //enemy 8
-                x: canvas.width - 700,
-                y: canvas.height - 250,
+                x: window.GAME_WIDTH - 700,
+                y: window.GAME_HEIGHT - 250,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 9
-                x: canvas.width - 1000,
-                y: canvas.height - 250,
+                x: window.GAME_WIDTH - 1000,
+                y: window.GAME_HEIGHT - 250,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 10
-                x: canvas.width - 1000,
-                y: canvas.height - 100,
+                x: window.GAME_WIDTH - 1000,
+                y: window.GAME_HEIGHT - 100,
                 width: 50,
                 height: 50,
                 color: "purple"
@@ -642,71 +642,71 @@ function createEnemies3(canvas) {
         ],
         [ //screen 2
             { // enemy 1 (next to rocket A)
-                x: canvas.width - 600,
-                y: canvas.height - 300,
+                x: window.GAME_WIDTH - 600,
+                y: window.GAME_HEIGHT - 300,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { //enemy 2 (middle of main area)
-                x: canvas.width - 200,
-                y: canvas.height - 100,
+                x: window.GAME_WIDTH - 200,
+                y: window.GAME_HEIGHT - 100,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { // enemy 3 (bottom left of main area)
-                x: canvas.width - 750,
-                y: canvas.height - 200,
+                x: window.GAME_WIDTH - 750,
+                y: window.GAME_HEIGHT - 200,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { // enemy 4 (furthest left of enemy row)
-                x: canvas.width - 750,
-                y: canvas.height - 550,
+                x: window.GAME_WIDTH - 750,
+                y: window.GAME_HEIGHT - 550,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { // enemy 5 (second furthest left of enemy row)
-                x: canvas.width - 680,
-                y: canvas.height - 550,
+                x: window.GAME_WIDTH - 680,
+                y: window.GAME_HEIGHT - 550,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { // enemy 6 (middle of enemy row, meant to be killed by rocket A)
-                x: canvas.width - 610,
-                y: canvas.height - 550,
+                x: window.GAME_WIDTH - 610,
+                y: window.GAME_HEIGHT - 550,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { // enemy 7 (second right of enemy row)
-                x: canvas.width - 540,
-                y: canvas.height - 550,
+                x: window.GAME_WIDTH - 540,
+                y: window.GAME_HEIGHT - 550,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { // enemy 7 (furthest right of enemy row)
-                x: canvas.width - 470,
-                y: canvas.height - 550,
+                x: window.GAME_WIDTH - 470,
+                y: window.GAME_HEIGHT - 550,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             { // enemy 8 (in exit area)
-                x: canvas.width - 1300,
-                y: canvas.height - 450,
+                x: window.GAME_WIDTH - 1300,
+                y: window.GAME_HEIGHT - 450,
                 width: 50,
                 height: 50,
                 color: "purple"
             },
             {
-                x: canvas.width - 1350,
-                y: canvas.height - 275,
+                x: window.GAME_WIDTH - 1350,
+                y: window.GAME_HEIGHT - 275,
                 width: 50,
                 height: 50,
                 color: "purple"
