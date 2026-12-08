@@ -24,4 +24,12 @@ Interactable Signal Flare Item:
 Sea Urchin Enemy:
 <img width="128" height="128" alt="UrchinEnemy" src="https://github.com/user-attachments/assets/802ebc21-1ec6-40f6-9822-ed1e79df8d9f" />
 
+Directions for Deployment:
+Once a domain is acquired, the client can host the currently existing files and the files to be created in CSC 191 to operate as a self-sufficient website. 
 
+DIRECTIONS FOR LAUNCH:
+Running the index.html file will launch into the games Main Screen, from which you can press "Enter" on your keyboard or click the button on screen to begin and select a level.
+
+At present, all levels are implemented into the game but can only be accessed sequentially by completing the levels, however since level progression is intended to function alongside a programable CPU, the levels do not function without removing certain barriers manually.
+
+In future iterations, the current index.html file will be upgraded to be a secondary html file, and a new index HTML file linked to the main website page will be implemented, this is an item slated for Sprint 1 of CSC 191.
